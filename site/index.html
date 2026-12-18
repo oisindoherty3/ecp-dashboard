@@ -312,7 +312,7 @@ function zoomArea(a){if(!a||!AREAS||!map)return;PANNED=false;const f=AREAS.featu
 function drawAreas(){layers.areas.clearLayers();if(!AREAS)return;
   AREAS.features.forEach((f,i)=>{if(f.properties.border)return;
     const a=f.properties.a,on=S.area===a;
-    const col=ATINT[i%ATINT.length];const g=L.geoJSON(f,{renderer:AREND,pane:'areas',style:()=>({stroke:true,color:col,weight:2,opacity:S.area?(on?.45:.06):.28,lineJoin:'round',fillColor:col,fillOpacity:S.area?(on?.15:.02):.085})});
+    const col=ATINT[i%ATINT.length];const g=L.geoJSON(f,{renderer:AREND,pane:'areas',style:()=>({stroke:false,fillColor:col,fillOpacity:S.area?(on?.18:.025):.1})});
     g.bindTooltip(`<b>Area ${esc(a)}</b><br><span style="color:#6a737c">${esc(areaSubs(a))}</span>`,{sticky:true});g.on('click',()=>{S.area=S.area===a?'':a;S.node=null;refresh();zoomArea(S.area)});layers.areas.addLayer(g);
     layers.areas.addLayer(lab([f.properties.ly,f.properties.lx],`<span style="color:${col}">${esc(a)}</span>`,'alet'))})}
 function areaSubs(a){return [...new Set(Object.keys(D.nodeArea).filter(k=>D.nodeArea[k]===a).map(k=>D.nodeSub[k]))].join('; ')}
