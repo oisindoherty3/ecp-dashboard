@@ -30,11 +30,16 @@ h1{font-size:15px;line-height:1.2;font-weight:700;margin:0;letter-spacing:-.01em
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--glow);font-weight:600;text-shadow:0 0 10px #66d9e888;box-shadow:0 6px 10px -8px var(--glow)}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 16px;border-top:1px solid var(--line)}
 .frow{display:contents}
-.frow label{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mute);font-weight:600}
-.frow select{max-width:260px}
+.frow label{display:flex;align-items:center;gap:9px;font-size:17px;color:var(--mute);font-weight:600}
+.frow select{max-width:390px}
+.filters{gap:12px 21px;padding:12px 16px}
+.filters select,.filters button{font-size:19.5px;min-height:45px;padding:6px 14px;border-radius:9px}
+.filters .seg button{min-height:36px;font-size:18px;padding:2px 15px}
+.filters .chip{border-radius:999px;font-size:18px;min-height:39px;padding:3px 15px}
+.filters select{padding-right:36px;background-position:right 13px center}
 #fYear,#fScen{border:1.5px solid #22b8cf;background-color:#f3fdff;font-weight:700;color:#0b4f5c;box-shadow:0 0 0 1px #66d9e866,0 0 12px #3bc9db88,0 0 22px #66d9e844;transition:box-shadow .2s}
 #fYear:hover,#fScen:hover,#fYear:focus,#fScen:focus{box-shadow:0 0 0 1px #66d9e8aa,0 0 16px #3bc9dbbb,0 0 30px #66d9e866}
-#fScen{min-width:230px;font-size:13.5px}
+#fScen{min-width:345px}
 .frow label:has(#fYear),.frow label:has(#fScen){color:#0c8599;font-weight:700}
 select,input[type=search],button{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:6px;min-height:30px;padding:4px 9px}
 select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b939b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;padding-right:26px}
@@ -89,12 +94,12 @@ tr.sel td{background:var(--selbg)}
 .pill{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;background:var(--track);color:var(--mute);white-space:nowrap;line-height:18px}
 .pill.ok{background:#d3f9d8;color:#2b8a3e}.pill.no{background:#ffe3e3;color:#c92a2a}
 .sw{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:0;margin-right:6px}
-.legend{position:absolute;left:14px;bottom:14px;z-index:1000;background:#ffffffeb;border:1px solid #66d9e880;box-shadow:0 0 14px #66d9e855;border-radius:12px;padding:10px 12px;font-size:11.5px;width:250px;color:#495057}
+.legend{position:absolute;left:14px;bottom:14px;z-index:1000;background:#ffffffeb;border:1px solid #66d9e880;box-shadow:0 0 14px #66d9e855;border-radius:12px;padding:8px 10px;font-size:11px;width:auto;max-width:220px;color:#495057}
 .legend b{font-weight:700;color:#212529}.legend .muted,.legend .ends{color:#868e96}
-.legend .ramp{height:8px;border-radius:2px;margin:6px 0 2px}
-.legend .ends{display:flex;justify-content:space-between}.legend .ndot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#adb5bd;border:1px solid #1f2226}.legend .ndot.sm{width:6px;height:6px;margin-right:-2px}
+.legend .ramp{height:7px;width:140px;border-radius:2px;margin:5px 0 2px}
+.legend .ends{display:flex;justify-content:space-between;width:140px}.legend .ndot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#adb5bd;border:1px solid #1f2226}.legend .ndot.sm{width:6px;height:6px;margin-right:-2px}
 .legend .ln{display:flex;align-items:center;gap:6px;margin-top:5px}.legend .ln i{display:inline-block;width:18px;height:0;border-top-style:solid}
-.legend .kv{display:flex;gap:8px;flex-wrap:wrap}.legend .kv i{display:inline-block;width:12px;border-top:3px solid;margin-right:3px;vertical-align:middle}
+.legend .kv{display:flex;gap:6px;flex-wrap:nowrap;white-space:nowrap}.legend .kv i{display:inline-block;width:12px;border-top:3px solid;margin-right:3px;vertical-align:middle}
 .layers{position:absolute;right:12px;top:12px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:#343a40}
 #lyBtn{background:#ffffffeb;color:#212529;border-color:#ced4da;border-radius:10px;font-size:12.5px}#lyBtn[aria-expanded=true]{border-color:var(--glow);box-shadow:0 0 10px var(--glow2)}
 #augBtn{background:#ffffffeb;color:#495057;border-color:#ced4da;border-radius:10px;font-size:12.5px}#augBtn[aria-pressed=true]{color:#1f2428;border-color:var(--glow);box-shadow:0 0 10px var(--glow2);font-weight:700}.lyrow{display:flex;gap:6px}
@@ -292,7 +297,7 @@ function initMap(){
   map.createPane('areas').style.zIndex=350;map.createPane('nodes').style.zIndex=450;NODEREND=L.svg({pane:'nodes'});AREND=L.canvas({pane:'areas'});layers.areas=L.layerGroup().addTo(map);drawAreas();
   layers.lines=L.layerGroup().addTo(map);layers.commit=L.layerGroup().addTo(map);layers.bind=L.layerGroup().addTo(map);layers.sel=L.layerGroup().addTo(map);layers.nodes=L.layerGroup().addTo(map);
   layers.names=L.layerGroup().addTo(map);
-  map.on('dragstart',()=>{PANNED=true});map.on('click',()=>{if(Date.now()-HIT<400||!S.area||PANNED)return;S.area='';S.node=null;refresh();map.flyToBounds(HOME,{duration:.6})});
+  map.on('dragstart',()=>{PANNED=true});map.on('click',()=>{if(Date.now()-HIT<400)return;S.area='';S.node=null;S.line=null;layers.sel.clearLayers();map.closePopup();if(S.tab==='nodes'||S.tab==='lines')S.tab='overview';if($('fArea'))$('fArea').value='';refresh();PANNED=false;map.flyToBounds(HOME,{duration:.6})});
   const zc=()=>{const z=map.getZoom();map.getContainer().dataset.zl=z<7.5?0:z<8.25?1:z<9?2:z<9.75?3:4};map.on('zoomend',zc);zc();
   drawLines();
   for(const [id,ly] of [['lyLines','lines'],['lyBind','bind'],['lyNodes','nodes'],['lyAreas','areas'],['lyNames','names']])$(id).addEventListener('change',e=>{e.target.checked?layers[ly].addTo(map):layers[ly].remove();if(ly==='bind')drawLines()});
@@ -344,7 +349,7 @@ function legend(){const lab={dd:'Dispatch Down',sur:'Surplus',cur:'Curtailment',
   $('legend').innerHTML=`<div class="ln"><span class="ndot" style="background:${RAMP[3]}"></span><b>${lab}</b></div><div class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="ends"><span>0</span><span>${mx}</span></div>
   <div class="ln"><span class="ndot sm"></span><span class="ndot"></span>Radius = Connected MW</div>
   <div class="ln kv"><span><i style="border-color:var(--kv110)"></i>110</span><span><i style="border-color:var(--kv220)"></i>220</span><span><i style="border-color:var(--kv275)"></i>275</span><span><i style="border-color:var(--kv400)"></i>400 kV</span></div>
-  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Line Width = % Time Overloaded</div>${S.aug?'<div class="ln"><i style="border-top:2px dashed #495057;width:18px"></i>Grid Augmentations</div>':''}`}
+  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Width = % Overloaded</div>${S.aug?'<div class="ln"><i style="border-top:2px dashed #495057;width:18px"></i>Grid Augmentations</div>':''}`}
 function highlight(m,fit){layers.sel.clearLayers();if(!m)return;const pts=[];const st={color:cv('--sel'),weight:8,opacity:.75};
   for(const li of m.lines||[]){layers.sel.addLayer(L.polyline(idx.lines[li].geo,st));pts.push(...idx.lines[li].geo)}
   if(m.straight){layers.sel.addLayer(L.polyline(m.straight,{...st,dashArray:'6 5'}));pts.push(...m.straight)}
