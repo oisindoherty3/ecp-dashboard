@@ -153,6 +153,18 @@ flowchart LR
 - `.github/workflows/update-report.yml` runs every Monday (and on demand). It finds the newest ECP-GSS constraint analysis Excel on eirgrid.ie, rebuilds `site/ecp.json`, regenerates the summary above, and commits only if something changed.
 - `.github/workflows/pages.yml` deploys `site/` to GitHub Pages on every push to `main`.
 
+## Phone and tablet
+
+The dashboard works on iPhone, iPad, Android and desktop browsers. On narrow screens the map sits above the panel and the filters wrap.
+
+It can also be installed as an app (it opens full screen with its own icon, and works offline once loaded):
+
+| Device | How to install |
+|:---|:---|
+| iPhone / iPad | Open the [live site](https://oisindoherty3.github.io/ecp-dashboard/) in Safari, tap Share, then **Add to Home Screen** |
+| Android | Open it in Chrome, tap ⋮, then **Install app** (or **Add to Home screen**) |
+| Mac / Windows | In Chrome or Edge, click the install icon in the address bar; in Safari on Mac, File → **Add to Dock** |
+
 ## Repository layout
 
 | Path | Contents |
@@ -163,6 +175,7 @@ flowchart LR
 | `site/tdp.json` | EirGrid TDP 2024 transmission lines and stations, calibrated against the 2026 Transmission System Map |
 | `site/nodes.json` | Node coordinates (TDP stations, OpenStreetMap, ESBN data, project sites, townlands) |
 | `site/areas.json` | Constraint areas A to K |
+| `site/manifest.webmanifest`, `site/sw.js`, `site/icons/` | Installable app support: manifest, offline service worker, app icons |
 | `build/fetch_report.js` | Downloads the newest report from eirgrid.ie and rebuilds `ecp.json` |
 | `build/build.js` | Parses a local report: `node build/build.js report.xlsx site/ecp.json` |
 | `build/readme.js` | Regenerates the summary tables in this README |

@@ -2,8 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ECP constraint explorer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ECP-GSS-2 Constraint Map</title>
+<meta name="description" content="Interactive map of EirGrid's ECP-GSS-2 constraint analysis: dispatch down by node, area and scenario.">
+<meta name="theme-color" content="#cfd6dd">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ECP Map">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="claude:search" content="An interactive explorer for an EirGrid ECP constraint analysis report: a map of Ireland's transmission nodes coloured by forecast dispatch down, with the transmission lines that bind in each scenario highlighted. A scrolling side panel has tabs for the overview, nodes, generation projects, binding lines and contingencies, reinforcements, outages and the generation portfolio, all filtered by study year, scenario and grandfathering or pro-rata. A newer report workbook can be dropped in to rebuild everything.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -58,7 +68,15 @@ button{cursor:pointer}button:hover{background:var(--hover)}
 .wrapmap{position:relative;min-height:0;border-radius:14px;overflow:hidden;border:1px solid var(--line2)}
 #map{height:100%;background:var(--sea)}
 .panel{height:100%;overflow:auto;overflow-x:hidden;background:var(--panel);border-radius:14px;scrollbar-width:thin}
-@media(max-width:1000px){body{overflow:auto;display:block}.app{display:block}#map{height:60vh}.panel{height:auto;overflow:visible}}
+@media(max-width:1000px){html,body{height:auto}body{overflow:auto;display:block;-webkit-text-size-adjust:100%}.app{display:block;padding:0 8px 8px}.app>*{margin-bottom:10px}
+ .wrapmap{position:relative;height:62vh;min-height:320px}#map{height:100%}.panel{height:auto;overflow:visible}.app.proj #bottom{display:block;overflow:auto;max-height:80vh}
+ .top{position:sticky;top:0;padding-top:env(safe-area-inset-top)}.bar1{height:auto;flex-wrap:wrap;gap:0 12px;padding:6px 12px 0}.brand{border-right:0;padding-right:0}.tabs{width:100%;-webkit-overflow-scrolling:touch}.tabs button{padding:10px 10px}
+ .filters{flex-wrap:wrap;gap:8px 10px;padding:8px 12px}.frow{display:contents}.frow label{flex:1 1 140px}.frow select{max-width:none;width:100%}#fScen{min-width:0}
+ .legend{transform:scale(.85);transform-origin:bottom left;left:8px;bottom:8px}
+ .tw{-webkit-overflow-scrolling:touch}}
+@media(max-width:600px){.top{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.legend{transform:scale(.75)}h1{font-size:14px}}
+@media(hover:none){select,button,.chip{min-height:36px}.leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 .body{padding:0 0 30px}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
 h2{font-size:15px;font-weight:700;margin:0 0 8px;line-height:1.3;letter-spacing:-.005em}
@@ -350,7 +368,7 @@ function legend(){const lab={dd:'Dispatch Down',sur:'Surplus',cur:'Curtailment',
   $('legend').innerHTML=`<div class="ln"><span class="ndot" style="background:${RAMP[3]}"></span><b>${lab}</b></div><div class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="ends"><span>0</span><span>${mx}</span></div>
   <div class="ln"><span class="ndot sm"></span><span class="ndot"></span>Radius = Connected MW</div>
   <div class="ln kv"><span><i style="border-color:var(--kv110)"></i>110</span><span><i style="border-color:var(--kv220)"></i>220</span><span><i style="border-color:var(--kv275)"></i>275</span><span><i style="border-color:var(--kv400)"></i>400 kV</span></div>
-  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Width = % Overloaded</div>${S.aug?'<div class="ln"><i style="border-top:2px dashed #495057;width:18px"></i>Grid Augmentations</div>':''}`}
+  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Width = % Time Overloaded</div>${S.aug?'<div class="ln"><i style="border-top:2px dashed #495057;width:18px"></i>Grid Augmentations</div>':''}`}
 function highlight(m,fit){layers.sel.clearLayers();if(!m)return;const pts=[];const st={color:cv('--sel'),weight:8,opacity:.75};
   for(const li of m.lines||[]){layers.sel.addLayer(L.polyline(idx.lines[li].geo,st));pts.push(...idx.lines[li].geo)}
   if(m.straight){layers.sel.addLayer(L.polyline(m.straight,st));pts.push(...m.straight)}
@@ -534,7 +552,7 @@ function fitPanel(){const app=document.querySelector('.app'),p=$('panel');const 
   const w=Math.min(need,Math.round(innerWidth*.56));app.style.setProperty('--pw',w+'px');
   for(const tw of p.querySelectorAll('.tw')){const t=tw.querySelector('table');if(t&&t.scrollWidth>tw.clientWidth+1)tw.classList.add('fit')}
   if(prev!==w+'px'&&map)setTimeout(()=>map.invalidateSize(),0)}
-function fitHead(){const f=document.querySelector('.filters');if(!f)return;const kids=()=>[...f.querySelectorAll('label,.chips,.seg,#fTypes,#fMeth')].filter(e=>e.offsetParent);let hs=1.6;f.style.setProperty('--hs',hs);const one=()=>{const k=kids();if(!k.length)return true;const t=k.map(e=>e.getBoundingClientRect());const top=Math.min(...t.map(r=>r.top)),bot=Math.max(...t.map(r=>r.bottom));return t.every(r=>r.top<top+r.height*.6)&&bot-top<Math.max(...t.map(r=>r.height))*1.4};while(hs>.8&&!one()){hs=+(hs-.05).toFixed(2);f.style.setProperty('--hs',hs)}if(map)map.invalidateSize()}
+function fitHead(){const f=document.querySelector('.filters');if(!f)return;if(innerWidth<=1000){f.style.setProperty('--hs',1);if(map)map.invalidateSize();return}const kids=()=>[...f.querySelectorAll('label,.chips,.seg,#fTypes,#fMeth')].filter(e=>e.offsetParent);let hs=1.6;f.style.setProperty('--hs',hs);const one=()=>{const k=kids();if(!k.length)return true;const t=k.map(e=>e.getBoundingClientRect());const top=Math.min(...t.map(r=>r.top)),bot=Math.max(...t.map(r=>r.bottom));return t.every(r=>r.top<top+r.height*.6)&&bot-top<Math.max(...t.map(r=>r.height))*1.4};while(hs>.8&&!one()){hs=+(hs-.05).toFixed(2);f.style.setProperty('--hs',hs)}if(map)map.invalidateSize()}
 function render(){syncFilters();const html=R[S.tab]();const [top,bot]=html.split('<!--BOTTOM-->');$('body').innerHTML=top;$('bottom').innerHTML=bot||'';const app=document.querySelector('.app');const was=app.classList.contains('proj');app.classList.toggle('proj',!!bot);if(was!==!!bot&&map)setTimeout(()=>map.invalidateSize(),0);$('panel').querySelector('.body');fitPanel();save()}
 (function(){const t=document.getElementById('tip');document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('.panel [data-tip]');if(!el){t.style.display='none';return}t.innerHTML=el.getAttribute('data-tip');t.style.display='block';const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-6)x=e.clientX-w-14;if(y+h>innerHeight-6)y=e.clientY-h-14;t.style.left=x+'px';t.style.top=y+'px'});document.addEventListener('scroll',()=>t.style.display='none',true)})();
 function refresh(){if(layers.areas)drawAreas();drawNodes();drawBinding();render()}
@@ -597,5 +615,6 @@ async function start(saved){
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }
 </script>
+<script>if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+{
+  "name": "ECP-GSS-2 Constraint Map",
+  "short_name": "ECP Map",
+  "description": "Interactive map of EirGrid's ECP-GSS-2 constraint analysis: dispatch down by node, area and scenario.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cfd6dd",
+  "theme_color": "#cfd6dd",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
