@@ -454,9 +454,9 @@ function lineChart(series,opt={}){const W=opt.w||600,H=opt.h||300,ml=40,mr=10,mt
   const X=h=>ml+h/23*iw,Y=v=>mt+(hi-v)/(hi-lo)*ih;let g='';
   for(let t=Math.ceil(lo/step)*step;t<=hi;t+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t===0?'#868e96':'#dde2e7'}" stroke-width="${t===0?1.2:1}"/><text x="${ml-6}" y="${Y(t)+3.5}" text-anchor="end" font-size="12" fill="#6a737c">${f0(t)}</text>`;
   for(let h=0;h<24;h+=3)g+=`<text x="${X(h)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#6a737c">${String(h).padStart(2,'0')}:00</text>`;
-  g+=`<text x="${ml+4}" y="${mt+10}" font-size="12" fill="#2b8a3e">▲ Import</text><text x="${ml+4}" y="${mt+ih-4}" font-size="12" fill="#c92a2a">▼ Export</text>`;
+  g+=`<text x="${ml+4}" y="${mt+10}" font-size="12.5" font-weight="700" fill="#12d67a" style="filter:drop-shadow(0 0 3px #12d67a) drop-shadow(0 0 6px #12d67a88)">▲ Import</text><text x="${ml+4}" y="${mt+ih-4}" font-size="12.5" font-weight="700" fill="#ff2e63" style="filter:drop-shadow(0 0 3px #ff2e63) drop-shadow(0 0 6px #ff2e6388)">▼ Export</text>`;
   const paths=series.map(x=>`<polyline fill="none" stroke="${x.c}" stroke-width="2" stroke-linejoin="round" points="${x.v.map((v,h)=>X(h).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"></polyline>`).join('');
-  const hov=Array.from({length:24},(_,h)=>`<rect x="${X(h)-iw/46}" y="${mt}" width="${iw/23}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${String(h).padStart(2,'0')}:00</b><ul class=\"tt\">${series.map(x=>`<li><i class=\"dot\" style=\"background:${x.c}\"></i>${esc(x.l)}: ${f0(x.v[h])} MW</li>`).join('')}</ul>`)}"></rect>`).join('');
+  const hov=Array.from({length:24},(_,h)=>`<rect x="${X(h)-iw/46}" y="${mt}" width="${iw/23}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${String(h).padStart(2,'0')}:00</b><ul class=\"tt\">${series.map(x=>`<li><i class=\"dot\" style=\"background:${x.c}\"></i>${esc(x.l)}: ${f0(Math.abs(x.v[h]))} MW ${x.v[h]>=0?'import':'export'}</li>`).join('')}</ul>`)}"></rect>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opt.title||'line chart')}" style="display:block">${g}${paths}${hov}</svg><div class="key" style="margin-top:2px">${series.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.key||x.l)}</span>`).join('')}</div>`}
 function icFor(){if(!D.ic||!D.ic.sc.length)return null;const n=D.dict.scen[S.scen];return D.ic.sc.find(x=>x[0]===S.year&&sk(x[1])===sk(n))||D.ic.sc.find(x=>x[0]===S.year&&sk(x[1])===skBase(n))||null}
 R.assume=()=>{
@@ -473,9 +473,9 @@ R.assume=()=>{
   const net=ic?Array.from({length:24},(_,h)=>ic[2].reduce((a,v)=>a+v[h],0)):[];
   const area=S.area?` (area ${esc(S.area)})`:'';
   return `<div class="sec"><h2>Interconnector flows, average day</h2>
-  ${ic?`<p class="muted"><b>${ic[0]} ${esc(ic[1])}</b> · + import, − export. Same for surplus, curtailment and constraint runs.</p>
+  ${ic?`<p class="muted"><b>${ic[0]} ${esc(ic[1])}</b> · Same for surplus, curtailment and constraint runs.</p>
   ${lineChart(icSeries,{title:'Average interconnector flow by hour'})}
-  <div class="kpis" style="margin-top:10px"><div class="kpi"><b>${f0(net.reduce((a,v)=>a+v,0)/24)} MW</b><span>Avg net flow</span></div><div class="kpi"><b>${pc(ic[3]/ic[4])}</b><span>Hours with surplus DD</span></div></div>`:'<p class="muted">The report has no interconnector flows for this scenario.</p>'}</div>
+  <div class="kpis" style="margin-top:10px"><div class="kpi">${(()=>{const v=net.reduce((a,v)=>a+v,0)/24;return `<b>${f0(Math.abs(v))} MW ${v>=0?'Import':'Export'}</b>`})()}<span>Avg net flow</span></div><div class="kpi"><b>${pc(ic[3]/ic[4])}</b><span>Hours with surplus DD</span></div></div>`:'<p class="muted">The report has no interconnector flows for this scenario.</p>'}</div>
   <div class="sec"><h2>Projects by technology and processing</h2><p class="muted">All ${D.p.length} projects in the report, MEC.</p>
   <div class="pies"><div><h4>By technology</h4>${pie(techs.map(t=>({l:t,v:mw(p=>(p[3]||'Other')===t),c:techCol(t)})),{fmt:x=>f0(x)+' MW',r:56})}</div>
   <div><h4>By priority status</h4>${pie(prios.map(t=>({l:t,v:mw(p=>(p[9]||'Unknown')===t),c:prioC(t)})).sort((a,b)=>b.v-a.v),{fmt:x=>f0(x)+' MW',r:56})}</div></div>
