@@ -13,7 +13,7 @@
  --acc:#74c0fc;--land:#3a3f45;--ni:#33383d;--sea:#2b2f34;--coast:#4b5259;--grid:#a3abb3;--track:#40464d;
  --kv400:#ff5b4d;--kv275:#4fa8ff;--kv220:#3fd27a;--kv110:#aeb6bd;
  --bind:#22d3ee;--sel:#ffffff;--ctg:#f29d00;--areaB:#7a7f83;
- --sur:#ced4da;--cur:#f783ac;--con:#ff6b6b;--gen:#5c636b;
+ --sur:#ffd43b;--cur:#cc5de8;--con:#ff6b6b;--gen:#51cf66;
  --font:"GeistVar",Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -28,10 +28,14 @@ h1{font-size:15px;line-height:1.2;font-weight:600;margin:0;letter-spacing:-.01em
 .tabs button{flex:none;border:0;border-radius:0;border-bottom:2px solid transparent;background:none;padding:0 10px;font-size:13.5px;color:var(--mute);white-space:nowrap;min-height:0}
 .tabs button:hover{color:var(--ink);background:none}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc);font-weight:500}
-.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 16px;border-top:1px solid var(--line)}
-.frow{display:contents}
-.frow label{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mute);font-weight:500}
-.frow select{max-width:260px}
+.fwrap{margin-left:auto;position:relative;display:flex;align-items:center;gap:10px;flex:none}
+.fsum{color:var(--mute);font-size:12px;white-space:nowrap;max-width:380px;overflow:hidden;text-overflow:ellipsis}@media(max-width:1440px){.fsum{display:none}}
+#fBtn[aria-expanded=true]{background:var(--selbg);border-color:#5b6f8f}
+.filters{position:absolute;right:0;top:calc(100% + 6px);width:400px;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line2);border-radius:12px;box-shadow:0 10px 28px #0008;z-index:2500}
+.filters[hidden]{display:none}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frow label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--mute);font-weight:500}
+.frow select{width:100%}
 select,input[type=search],button{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:6px;min-height:30px;padding:4px 9px}
 select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b939b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;padding-right:26px}
 button{cursor:pointer}button:hover{background:var(--hover)}
@@ -86,7 +90,7 @@ tr.sel td{background:var(--selbg)}
 .legend{position:absolute;left:14px;bottom:14px;z-index:1000;background:#33383eee;border:1px solid #474e56;border-radius:12px;padding:10px 12px;font-size:11.5px;width:220px;color:#c9ced3}
 .legend b{font-weight:600;color:#f1f3f5}.legend .muted,.legend .ends{color:#8b939b}
 .legend .ramp{height:8px;border-radius:2px;margin:6px 0 2px}
-.legend .ends{display:flex;justify-content:space-between}
+.legend .ends{display:flex;justify-content:space-between}.legend .ndot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c9ced3;border:1px solid #1f2226}.legend .ndot.sm{width:6px;height:6px;margin-right:-2px}
 .legend .ln{display:flex;align-items:center;gap:6px;margin-top:5px}.legend .ln i{display:inline-block;width:18px;height:0;border-top-style:solid}
 .legend .kv{display:flex;gap:8px;flex-wrap:wrap}.legend .kv i{display:inline-block;width:12px;border-top:3px solid;margin-right:3px;vertical-align:middle}
 .layers{position:absolute;right:12px;top:12px;z-index:1000;background:#33383eee;border:1px solid #474e56;border-radius:12px;padding:6px 12px;color:#d5dade}
@@ -111,7 +115,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 #map.dimgrid .leaflet-overlay-pane canvas:first-child{opacity:1}
 .tt{margin:4px 0 0;padding-left:14px}.tt li{margin:1px 0}
 #map.zlo .plab.town{display:none}#map.zhi .plab.cty{display:none}
-.pie{display:flex;gap:14px;align-items:center}.pie svg{flex:none}.pie .pk{flex:1 1 0;display:grid;gap:3px;font-size:12px;color:var(--ink2)}.pie .pk b{font-weight:600;color:var(--ink)}.pie .pk i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.pie{display:flex;gap:14px;align-items:center}.pie svg{flex:none}.pie .pk{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px 12px;font-size:12px;color:var(--ink2)}.pie .pk>span{display:flex;flex-direction:column;line-height:1.3;white-space:nowrap;min-width:0}.pie .pk .l{overflow:hidden;text-overflow:ellipsis}.pie .pk b{font-size:13px}.pie .pk b{font-weight:600;color:var(--ink)}.pie .pk i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px;border-radius:2px}
 .pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:4px 0 12px}.pies>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card2)}
 .tip{position:fixed;z-index:3000;pointer-events:none;background:#3a3f46;color:var(--ink);border:1px solid var(--line2);border-radius:6px;box-shadow:0 6px 18px #0006;padding:7px 9px;font-size:12px;line-height:1.45;max-width:280px;display:none}.tip .tm{color:var(--mute);margin-top:2px}.tip ul.tt{list-style:none;padding:0;margin:3px 0}
 .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
@@ -123,8 +127,8 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
  <div class="bar1">
   <div class="brand"><h1 id="title">ECP constraint explorer</h1><div class="meta" id="meta"></div></div>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Sections"></nav>
- </div>
- <div class="filters">
+ <div class="fwrap"><span class="fsum" id="fSum"></span><button id="fBtn" aria-expanded="false" aria-controls="fPop">Filters ▾</button>
+ <div class="filters" id="fPop" hidden>
   <div class="frow">
    <label>Year<select id="fYear"></select></label>
    <label>Scenario<select id="fScen"></select></label>
@@ -133,6 +137,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
     <option value="dd">Total dispatch down %</option><option value="sur">Surplus %</option><option value="cur">Curtailment %</option><option value="con">Constraint %</option><option value="inst">Installed MW</option></select></label>
   </div>
   <span id="fTypes" class="chips"></span><span class="seg" id="fMeth"></span>
+ </div></div>
  </div>
 </header>
 <div class="tip" id="tip"></div>
@@ -143,7 +148,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
   <div class="layers" id="layers">
    <label><input type="checkbox" id="lyLines" checked> Transmission lines</label>
    <label><input type="checkbox" id="lyBind" checked> Binding lines in scenario</label>
-   <label><input type="checkbox" id="lyCommit" checked> Planned TDP works</label>
+   <label><input type="checkbox" id="lyCommit" checked> Grid augmentations</label>
    <label><input type="checkbox" id="lyNodes" checked> ECP nodes</label>
    <label><input type="checkbox" id="lyAreas" checked> Constraint areas A–K</label>
    <label><input type="checkbox" id="lyNames" checked> Place names</label>
@@ -264,6 +269,7 @@ function fillScen(){const list=D.combos.filter(c=>c.y===S.year);if(!list.some(c=
 function syncFilters(){$('fYear').value=S.year;fillScen();$('fArea').value=S.area;$('fMetric').value=S.metric;
   document.querySelectorAll('#fTypes .chip').forEach(b=>b.setAttribute('aria-pressed',S.types.has(+b.dataset.t)));
   document.querySelectorAll('#fMeth button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.meth));
+  {const sc=D.combos.find(c=>c.y===S.year&&c.i===S.scen);$('fSum').textContent=[S.year,sc?sc.name:'',S.area?'Area '+S.area:'All areas',D.dict.meth[S.meth]].filter(Boolean).join(' · ')}
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab))}
 
 // ---------- map
@@ -296,10 +302,10 @@ const kvc=kv=>cv(kv>=400?'--kv400':kv>=275?'--kv275':kv>=220?'--kv220':'--kv110'
 function drawLines(){layers.lines.clearLayers();layers.commit.clearLayers();
   for(const l of idx.lines){const ug=l.layer===1||l.layer===3,kind=l.kind||'existing',c=kvc(l.kv),w=KVW[l.kv]||1.3;
     const what=l.rf?`${esc(l.rf[1])}: ${esc(l.rf[2])}${l.rf[3]?' ('+esc(l.rf[3])+')':''}`:'';
-    if(kind==='new'){const pl=L.polyline(l.geo,{color:c,weight:w,opacity:.8,dashArray:'9 6'});pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV<br>New circuit, committed in TDP 2024 ${esc(l.cp)}${what?'<br>'+what:''}`,{sticky:true});layers.commit.addLayer(pl);continue}
+    if(kind==='new'){const pl=L.polyline(l.geo,{color:c,weight:w,opacity:.8});pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV<br>Grid augmentation: new circuit ${esc(l.cp)}${what?'<br>'+what:''}`,{sticky:true});layers.commit.addLayer(pl);layers.commit.addLayer(L.polyline(l.geo,{color:'#ffffff',weight:1.4,opacity:.9,dashArray:'5 5',interactive:false}));continue}
     const pl=L.polyline(l.geo,{color:c,weight:w,opacity:map.hasLayer(layers.bind||L.layerGroup())?.45:.95,dashArray:ug?'3 4':null});
-    pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'}${kind==='works'?`<br>Existing circuit with planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
-    if(kind==='works'){const o=L.polyline(l.geo,{color:'#ffffff',weight:1,opacity:.85,dashArray:'1 5',interactive:false});layers.commit.addLayer(o)}}
+    pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'}${kind==='works'?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
+    if(kind==='works'){const o=L.polyline(l.geo,{color:'#ffffff',weight:1.4,opacity:.9,dashArray:'5 5',interactive:false});layers.commit.addLayer(o)}}
   for(const s of TDP.s){if(s[2]<110)continue;const c=kvc(s[2]);const m=L.circleMarker([s[4],s[5]],{radius:s[2]>=220?3.2:2.2,color:c,weight:1,fillColor:c,fillOpacity:1});m.bindTooltip(`${esc(s[1])} ${s[2]} kV station${s[0]?' (works planned'+(s[3]?' '+esc(s[3]):'')+')':''}`);layers.lines.addLayer(m)}
 }
 function drawBinding(){layers.bind.clearLayers();const j=ctCol();map&&map.getContainer().classList.toggle('dimgrid',j>=0&&map.hasLayer(layers.bind));if(j<0)return;
@@ -312,15 +318,16 @@ function drawBinding(){layers.bind.clearLayers();const j=ctCol();map&&map.getCon
 }
 function maxRange(line,j){let best='',b=0;for(const x of D.ctm)if(x.line===line){const h=hoursRank(x.h[j]);if(h>b){b=h;best=x.h[j]}}return best}
 function drawNodes(){layers.nodes.clearLayers();const A=agg(cur(),'node');const vals=[...A.values()];const max=S.metric==='inst'?Math.max(1,...vals.map(a=>a.inst)):Math.max(.05,...vals.map(a=>a.p[S.metric]));S.cmax=max;
-  for(const [ni,a] of A){const loc=D.nodeLoc[ni];if(!loc)continue;if(S.area&&D.nodeArea[ni]!==S.area)continue;const v=S.metric==='inst'?a.inst:a.p[S.metric];const r=4+Math.sqrt(a.inst)/6;
-    const m=L.circleMarker([loc[0],loc[1]],{radius:Math.min(r,11),color:ni===S.node?cv('--sel'):'#1f2226',weight:ni===S.node?3:.8,dashArray:loc[2]==='approx'?'2 2':null,fillOpacity:loc[2]==='approx'?.35:.92,fillColor:ramp(v/max)});
+  for(const [ni,a] of A){const loc=D.nodeLoc[ni];if(!loc)continue;if(S.area&&D.nodeArea[ni]!==S.area)continue;const v=S.metric==='inst'?a.inst:a.p[S.metric];const r=2.5+Math.sqrt(a.inst)/10;
+    const m=L.circleMarker([loc[0],loc[1]],{radius:Math.min(r,7.5),color:ni===S.node?cv('--sel'):'#1f2226',weight:ni===S.node?3:.8,dashArray:loc[2]==='approx'?'2 2':null,fillOpacity:loc[2]==='approx'?.35:.92,fillColor:ramp(v/max)});
     m.bindTooltip(`<b>${esc(D.dict.nodeName[ni])}</b> <span style="color:#8b939b">Area ${esc(D.nodeArea[ni])}</span><ul class="tt"><li>${f0(a.inst)} MW modelled</li><li>Dispatch down <b>${pc(a.p.dd)}</b></li><li>Surplus ${pc(a.p.sur)}</li><li>Curtailment ${pc(a.p.cur)}</li><li>Constraint ${pc(a.p.con)}</li>${loc[2]==='townland'||loc[2]==='projects'?'<li><i>Approx. location</i></li>':loc[2]==='approx'?'<li><i>Location unknown</i></li>':''}</ul>`);
     m.on('click',()=>selectNode(ni));layers.nodes.addLayer(m)}
   legend()}
-function legend(){const lab={dd:'Dispatch down',sur:'Surplus',cur:'Curtailment',con:'Constraint',inst:'Installed'}[S.metric];const mx=S.metric==='inst'?f0(S.cmax)+' MW':pc(S.cmax);
-  $('legend').innerHTML=`<b>${lab}</b> <span class="muted">· size = MW</span><div class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="ends"><span>0</span><span>${mx}</span></div>
-  <div class="ln kv"><span><i style="border-color:var(--kv400)"></i>400</span><span><i style="border-color:var(--kv275)"></i>275</span><span><i style="border-color:var(--kv220)"></i>220</span><span><i style="border-color:var(--kv110)"></i>110 kV</span></div>
-  <div class="ln"><i style="border-top:5px solid var(--kv220)"></i>Binding: width = % of year</div><div class="ln"><i style="border-top:2px dashed var(--grid)"></i>Cable / new circuit</div><div class="ln"><i style="border-top:2px dotted #fff"></i>Planned works</div>`}
+function legend(){const lab={dd:'Dispatch Down',sur:'Surplus',cur:'Curtailment',con:'Constraint',inst:'Installed'}[S.metric];const mx=S.metric==='inst'?f0(S.cmax)+' MW':pc(S.cmax);
+  $('legend').innerHTML=`<div class="ln"><span class="ndot" style="background:${RAMP[3]}"></span><b>${lab}</b></div><div class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="ends"><span>0</span><span>${mx}</span></div>
+  <div class="ln"><span class="ndot sm"></span><span class="ndot"></span>Radius = Connected MW</div>
+  <div class="ln kv"><span><i style="border-color:var(--kv110)"></i>110</span><span><i style="border-color:var(--kv220)"></i>220</span><span><i style="border-color:var(--kv275)"></i>275</span><span><i style="border-color:var(--kv400)"></i>400 kV</span></div>
+  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Line Width = % Time Overloaded</div><div class="ln"><i style="border-top:2px dashed #fff;width:18px"></i>Grid Augmentations</div>`}
 function highlight(m,fit){layers.sel.clearLayers();if(!m)return;const pts=[];const st={color:cv('--sel'),weight:8,opacity:.75};
   for(const li of m.lines||[]){layers.sel.addLayer(L.polyline(idx.lines[li].geo,st));pts.push(...idx.lines[li].geo)}
   if(m.straight){layers.sel.addLayer(L.polyline(m.straight,{...st,dashArray:'6 5'}));pts.push(...m.straight)}
@@ -340,13 +347,13 @@ function bars(rows,opt){ // rows:[{label,parts,tot,key,on,title}]; opt.names lab
   return `<div class="bars">${rows.map(r=>`<div class="r ${r.on?'on':''}" data-key="${esc(r.key)}" data-tip="${esc(tip(r))}"><span>${esc(r.label)}</span><span class="t">${r.parts.map((p,i)=>`<s style="width:${p/mx*100}%;background:${opt.colors[i]}"></s>`).join('')}</span><span class="v">${opt.fmt(r.tot)}</span></div>`).join('')}</div>`}
 const KEY3=`<div class="key"><span><i style="background:var(--sur)"></i>Surplus</span><span><i style="background:var(--cur)"></i>Curtailment</span><span><i style="background:var(--con)"></i>Constraint</span></div>`;
 const C3=['var(--sur)','var(--cur)','var(--con)'];const N3=['Surplus','Curtailment','Constraint'];
-const TECHC={wind:'#339af0',solar:'#ff922b',battery:'#b197fc',offshore:'#1c5fa8',other:'#adb5bd'};
+const TECHC={wind:'#339af0',solar:'#ff922b',battery:'#b197fc',offshore:'#1c5fa8',other:'#e599f7'};
 const techCol=t=>{t=String(t).toLowerCase();return t.includes('offshore')?TECHC.offshore:t.includes('wind')?(/\bnot\b|npd/.test(t)?'#91caff':TECHC.wind):t.includes('solar')?TECHC.solar:t.includes('batt')||t.includes('storage')?TECHC.battery:TECHC.other};
 function pie(items,opt={}){items=items.filter(x=>x.v>0);const tot=items.reduce((s,x)=>s+x.v,0);const R0=opt.r||54,ri=opt.donut===false?0:R0*.58,c=R0+2;
   if(!tot)return '<p class="muted">Nothing to show.</p>';let a=-Math.PI/2;
   const seg=items.map(x=>{const f=x.v/tot,a2=a+f*2*Math.PI;let d;if(f>.9999)d=`M${c} ${c-R0}A${R0} ${R0} 0 1 1 ${c-.01} ${c-R0}Z`+(ri?`M${c} ${c-ri}A${ri} ${ri} 0 1 0 ${c+.01} ${c-ri}Z`:'');else{const L=f>.5?1:0,p=(r,t)=>`${(c+r*Math.cos(t)).toFixed(2)} ${(c+r*Math.sin(t)).toFixed(2)}`;d=`M${p(R0,a)}A${R0} ${R0} 0 ${L} 1 ${p(R0,a2)}`+(ri?`L${p(ri,a2)}A${ri} ${ri} 0 ${L} 0 ${p(ri,a)}Z`:`L${c} ${c}Z`)}a=a2;return `<path d="${d}" fill="${x.c}" fill-rule="evenodd" stroke="var(--card)" stroke-width="1.5" data-tip="${esc(`<b>${esc(x.l)}</b><div>${opt.fmt?opt.fmt(x.v):f0(x.v)} · ${(f*100).toFixed(0)}%</div>`)}"></path>`}).join('');
   const mid=ri&&opt.center?`<text x="${c}" y="${c-2}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${esc(opt.center)}</text><text x="${c}" y="${c+13}" text-anchor="middle" font-size="10.5" fill="var(--mute)">${esc(opt.sub||'')}</text>`:'';
-  return `<div class="pie"><svg width="${2*c}" height="${2*c}" viewBox="0 0 ${2*c} ${2*c}" role="img" aria-label="${esc(opt.title||'pie chart')}">${seg}${mid}</svg><div class="pk">${items.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.l)} <b>${opt.fmt?opt.fmt(x.v):f0(x.v)}</b> <span class="muted">${(x.v/tot*100).toFixed(0)}%</span></span>`).join('')}</div></div>`}
+  return `<div class="pie"><svg width="${2*c}" height="${2*c}" viewBox="0 0 ${2*c} ${2*c}" role="img" aria-label="${esc(opt.title||'pie chart')}">${seg}${mid}</svg><div class="pk">${items.map(x=>`<span><span class="l" title="${esc(x.l)}"><i style="background:${x.c}"></i>${esc(x.l)}</span><b>${opt.fmt?opt.fmt(x.v):f0(x.v)}</b><span class="muted">${(x.v/tot*100).toFixed(0)}%</span></span>`).join('')}</div></div>`}
 function hbar(items,fmt){const mx=Math.max(1e-9,...items.map(x=>x.v));return `<div class="bars">${items.map(x=>`<div class="r" style="cursor:default" data-tip="${esc(`<b>${esc(x.l)}</b><div>${fmt(x.v)}</div>`)}"><span>${esc(x.l)}</span><span class="t"><s style="width:${x.v/mx*100}%;background:${x.c||'var(--acc)'}"></s></span><span class="v">${fmt(x.v)}</span></div>`).join('')}</div>`}
 
 // ---------- tab renderers
@@ -388,7 +395,7 @@ function nodePies(ni,rows,pr){if(!rows.length&&!pr.length)return '';
   const conn=pr.filter(x=>x.p[5]).reduce((a,x)=>a+(x.p[7]||0),0),due=pr.filter(x=>!x.p[5]).reduce((a,x)=>a+(x.p[7]||0),0);
   const top=pr.slice().sort((a,b)=>(b.p[7]||0)-(a.p[7]||0)).slice(0,12).map(({p})=>({l:p[0],v:p[7]||0,c:techCol(p[3])}));
   return `<div class="pies">${rows.length?`<div><h4>Modelled MW by type</h4>${pie(byT,{fmt:x=>f1(x)+' MW',r:56})}</div><div><h4>Available energy, ${S.year}</h4>${pie([{l:'Generated',v:Math.max(0,av-s-u-o),c:'var(--gen)'},{l:'Surplus',v:s,c:'var(--sur)'},{l:'Curtailment',v:u,c:'var(--cur)'},{l:'Constraint',v:o,c:'var(--con)'}],{fmt:x=>f1(x)+' GWh',r:56,center:pc(av?(s+u+o)/av:0),sub:'lost'})}</div>`:''}
-  ${pr.length?`<div><h4>Projects by technology (MEC)</h4>${pie(Object.entries(techs).map(([k,v])=>({l:k,v,c:techCol(k)})),{fmt:x=>f0(x)+' MW',r:56})}</div><div><h4>Connected or due</h4>${pie([{l:'Connected',v:conn,c:'#e9ecef'},{l:'Due to Connect',v:due,c:'#7b838b'}],{fmt:x=>f0(x)+' MW',r:56})}</div>`:''}</div>
+  ${pr.length?`<div><h4>Projects by technology (MEC)</h4>${pie(Object.entries(techs).map(([k,v])=>({l:k,v,c:techCol(k)})),{fmt:x=>f0(x)+' MW',r:56})}</div><div><h4>Connected or due</h4>${pie([{l:'Connected',v:conn,c:'#20c997'},{l:'Due to Connect',v:due,c:'#748ffc'}],{fmt:x=>f0(x)+' MW',r:56})}</div>`:''}</div>
   ${top.length>1?`<h4>Largest projects at this node (MEC MW)</h4>${hbar(top,x=>f0(x)+' MW')}`:''}`}
 function projEst(i){const ni=D.pnode[i],ti=D.ptype[i];if(ni<0||ti<0)return null;const r=cur().find(r=>r[2]===ni&&r[6]===ti);if(!r||!r[8])return null;const dd=(r[10]||0)+(r[11]||0)+(r[12]||0);return{p:dd/r[8],gwh:r[7]?dd*(D.p[i][7]||0)/r[7]:null}}
 function projTable(list,id){const rows=list.map(({p,i})=>{const e=projEst(i);return{i,name:p[0],node:p[2],area:p[1],tech:p[3],sys:p[4],st:p[5]?'Connected':'Due to Connect',proc:p[6],mec:p[7],ctrl:p[8],prio:p[9],mwh:p[10],ep:e?e.p:null,eg:e?e.gwh:null}});
@@ -400,8 +407,8 @@ R.projects=()=>{const q=(S.q.proj||'').toLowerCase();const st=S.q.pst||'';const 
   const byT=techs.map(t=>({label:t,key:t,parts:[sum(x=>x.p[3]===t&&x.p[5]),sum(x=>x.p[3]===t&&!x.p[5])],tot:sum(x=>x.p[3]===t),on:t===te})).filter(r=>r.tot);
   return `<div class="sec"><h2>Projects in the report</h2><p class="muted">Est. DD = node result for the project's type, pro rata to MEC.</p>
   <div class="kpis"><div class="kpi"><b>${list.length}</b><span>projects</span></div><div class="kpi"><b>${f0(sum(x=>x.p[5]))}</b><span>MW connected</span></div><div class="kpi"><b>${f0(sum(x=>!x.p[5]))}</b><span>MW due to connect</span></div></div>
-  <div class="pies"><div><h4>MW by technology</h4>${pie(byT.map(r=>({l:r.label,v:r.tot,c:techCol(r.label)})),{fmt:x=>f0(x)+' MW',r:58})}</div><div><h4>MW by system</h4>${pie(Object.entries(list.reduce((o,x)=>{const k=x.p[4]||'Unknown';o[k]=(o[k]||0)+(x.p[7]||0);return o},{})).map(([k,v],i)=>({l:k,v,c:['#e9ecef','#7b838b','#adb5bd'][i%3]})),{fmt:x=>f0(x)+' MW',r:58})}</div></div>
-  <div class="key"><span><i style="background:#e9ecef"></i>Connected</span><span><i style="background:#7b838b"></i>Due to Connect</span></div>${bars(byT,{colors:['#e9ecef','#7b838b'],fmt:x=>f0(x)+' MW',names:['Connected','Due to Connect']})}
+  <div class="pies"><div><h4>MW by technology</h4>${pie(byT.map(r=>({l:r.label,v:r.tot,c:techCol(r.label)})),{fmt:x=>f0(x)+' MW',r:58})}</div><div><h4>MW by system</h4>${pie(Object.entries(list.reduce((o,x)=>{const k=x.p[4]||'Unknown';o[k]=(o[k]||0)+(x.p[7]||0);return o},{})).map(([k,v],i)=>({l:k,v,c:['#20c997','#748ffc','#e599f7'][i%3]})),{fmt:x=>f0(x)+' MW',r:58})}</div></div>
+  <div class="key"><span><i style="background:#20c997"></i>Connected</span><span><i style="background:#748ffc"></i>Due to Connect</span></div>${bars(byT,{colors:['#20c997','#748ffc'],fmt:x=>f0(x)+' MW',names:['Connected','Due to Connect']})}
 </div><!--BOTTOM--><div class="sec" style="margin:0">
   <div class="tools"><input type="search" id="qProj" placeholder="Find a project or node" value="${esc(S.q.proj||'')}" aria-label="Find a project"><select id="pSt" aria-label="Status"><option value="">Any status</option><option value="c" ${st==='c'?'selected':''}>Connected</option><option value="d" ${st==='d'?'selected':''}>Due to Connect</option></select><select id="pTe" aria-label="Technology"><option value="">Any technology</option>${techs.map(t=>`<option ${t===te?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
   ${projTable(list,'tProj')}</div>`};
@@ -421,10 +428,11 @@ R.reinf=()=>{const q=(S.q.rf||'').toLowerCase();let rows=D.rfm.map((x,i)=>({i,ar
 R.outages=()=>{const q=(S.q.out||'').toLowerCase();const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   let rows=D.outm.map((x,i)=>({i,unit:x.o[0],month:x.o[1],mi:months.indexOf(x.o[1]),cat:x.o[2],jur:x.o[3],map:x.m.lines.length?'TDP line':x.m.straight?'straight':x.m.station?'station':''})).filter(r=>!q||r.unit.toLowerCase().includes(q));
   const byM=months.map(m=>({label:m,key:'',parts:[D.out.filter(o=>o[1]===m).length],tot:D.out.filter(o=>o[1]===m).length}));
-  return `<div class="sec"><h2>Planned outages</h2><p class="muted">Each lasts the full month. Click to locate.</p>${bars(byM,{colors:['#adb5bd'],fmt:x=>x})}
+  return `<div class="sec"><h2>Planned outages</h2><p class="muted">Each lasts the full month. Click to locate.</p>${bars(byM,{colors:['var(--acc)'],fmt:x=>x})}
   <div class="tools" style="margin-top:8px"><input type="search" id="qOut" placeholder="Find a circuit" value="${esc(S.q.out||'')}" aria-label="Find an outage"></div>
   ${table('tOut',[{k:'unit',l:'Transmission unit'},{k:'mi',l:'Month',n:1,f:r=>esc(r.month)},{k:'cat',l:'Category'},{k:'map',l:'On map',f:r=>r.map?'<span class="pill ok">Yes</span>':'<span class="pill no">No</span>'}],rows,{sort:{k:'mi',d:1},id:r=>r.i})}</div>`};
 function procFamily(p){p=String(p||'').trim();if(/^gate\s*[123]|pre-?gate|post gate/i.test(p))return 'Gate (1–3, pre-gate)';if(/non\s*gpa/i.test(p))return 'Non-GPA';if(/^ECP-?GSS-?1/i.test(p))return 'ECP-GSS-1';if(/^ECP-?GSS-?2/i.test(p))return 'ECP-GSS-2';if(/^ECP-1/i.test(p))return 'ECP-1';if(/^ECP-2/i.test(p))return 'ECP-2 (2.1–2.5)';if(/offshore/i.test(p))return 'Offshore wind';if(/^T-\d/i.test(p))return 'Capacity auction (T-3/T-4)';return p||'Unknown'}
+const ICCAP={Celtic:700,EWIC:500,Greenlink:500,Moyle:500,LirIC:700,Mares:750};
 const ICC=['#74c0fc','#ffd43b','#63e6be','#ff8787','#da77f2','#ffa94d'];
 function lineChart(series,opt={}){const W=opt.w||600,H=opt.h||300,ml=40,mr=10,mt=12,mb=26,iw=W-ml-mr,ih=H-mt-mb;
   const all=series.flatMap(x=>x.v);let lo=Math.min(0,...all),hi=Math.max(0,...all);const pad=(hi-lo)*.08||10;lo-=pad;hi+=pad;
@@ -435,19 +443,19 @@ function lineChart(series,opt={}){const W=opt.w||600,H=opt.h||300,ml=40,mr=10,mt
   g+=`<text x="${ml+4}" y="${mt+10}" font-size="12" fill="#8ce99a">▲ Import</text><text x="${ml+4}" y="${mt+ih-4}" font-size="12" fill="#ff8787">▼ Export</text>`;
   const paths=series.map(x=>`<polyline fill="none" stroke="${x.c}" stroke-width="2" stroke-linejoin="round" points="${x.v.map((v,h)=>X(h).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"></polyline>`).join('');
   const hov=Array.from({length:24},(_,h)=>`<rect x="${X(h)-iw/46}" y="${mt}" width="${iw/23}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${String(h).padStart(2,'0')}:00</b><ul class=\"tt\">${series.map(x=>`<li><i class=\"dot\" style=\"background:${x.c}\"></i>${esc(x.l)}: ${f0(x.v[h])} MW</li>`).join('')}</ul>`)}"></rect>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opt.title||'line chart')}" style="display:block">${g}${paths}${hov}</svg><div class="key" style="margin-top:2px">${series.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.l)}</span>`).join('')}</div>`}
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opt.title||'line chart')}" style="display:block">${g}${paths}${hov}</svg><div class="key" style="margin-top:2px">${series.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.key||x.l)}</span>`).join('')}</div>`}
 function icFor(){if(!D.ic||!D.ic.sc.length)return null;const n=D.dict.scen[S.scen];return D.ic.sc.find(x=>x[0]===S.year&&sk(x[1])===sk(n))||D.ic.sc.find(x=>x[0]===S.year&&sk(x[1])===skBase(n))||null}
 R.assume=()=>{
   // portfolio breakdowns from the RES & battery table
   const techs=[...new Set(D.p.map(p=>p[3]||'Other'))].sort();const mw=f=>D.p.filter(f).reduce((a,p)=>a+(p[7]||0),0);
   const fams=[...new Set(D.p.map(p=>procFamily(p[6])))];const famRows=fams.map(f=>({label:f,key:'',parts:techs.map(t=>mw(p=>procFamily(p[6])===f&&(p[3]||'Other')===t)),tot:mw(p=>procFamily(p[6])===f),title:`${D.p.filter(p=>procFamily(p[6])===f).length} projects`})).sort((a,b)=>b.tot-a.tot);
-  const prios=[...new Set(D.p.map(p=>p[9]||'Unknown'))];const prioC=t=>/uncontrolled/i.test(t)?'#a4a9ad':techCol(t);
+  const prios=[...new Set(D.p.map(p=>p[9]||'Unknown'))];const prioC=t=>/uncontrolled/i.test(t)?'#63e6be':techCol(t);
   // generation in the selected scenario (modelled results, all types)
   const byT=new Map();for(const r of cur()){if(S.area&&D.dict.area[r[0]]!==S.area)continue;let a=byT.get(r[6]);if(!a){a={inst:0,av:0,gen:0,s:0,u:0,o:0};byT.set(r[6],a)}a.inst+=r[7]||0;a.av+=r[8]||0;a.s+=r[10]||0;a.u+=r[11]||0;a.o+=r[12]||0}
   const genRows=[...byT].map(([t,a])=>({label:TC(D.dict.type[t]),key:'',parts:[Math.max(0,a.av-a.s-a.u-a.o),a.s,a.u,a.o],tot:a.av,title:`${f0(a.inst)} MW`}));
   const scenRows=D.combos.map(c=>{let av=0,dd=0;for(const r of rowsFor(c.y,c.i,S.meth)){if(S.area&&D.dict.area[r[0]]!==S.area)continue;av+=r[8]||0;dd+=(r[10]||0)+(r[11]||0)+(r[12]||0)}return av?{label:`${c.y} · ${c.name}`,key:c.y+'|'+c.i,parts:[(av-dd)/1000,dd/1000],tot:av/1000,on:c.y===S.year&&c.i===S.scen}:null}).filter(Boolean);
   const j=gtCol();const gtTypes=[...new Set(D.gt.rows.map(r=>r[0]))];const gtIE=j<0?[]:gtTypes.map(t=>{const r=D.gt.rows.find(r=>r[0]===t&&r[1]==='IE');return{l:t,v:r?r[2][j]||0:0,c:techCol(t)}});
-  const ic=icFor();const icSeries=ic?D.ic.ics.map((n,k)=>({l:n,c:ICC[k%ICC.length],v:ic[2][k]})).filter(x=>x.v.some(v=>Math.abs(v)>0.5)):[];
+  const ic=icFor();const icSeries=ic?D.ic.ics.map((n,k)=>({l:n,key:ICCAP[n]?`${n} (${f0(ICCAP[n])} MW)`:n,c:ICC[k%ICC.length],v:ic[2][k]})).filter(x=>x.v.some(v=>Math.abs(v)>0.5)):[];
   const net=ic?Array.from({length:24},(_,h)=>ic[2].reduce((a,v)=>a+v[h],0)):[];
   const area=S.area?` (area ${esc(S.area)})`:'';
   return `<div class="sec"><h2>Interconnector flows, average day</h2>
@@ -479,12 +487,12 @@ R.portfolio=()=>{const j=gtCol();const cols=D.gt.cols;const types=[...new Set(D.
   const sel=j<0?null:areas.map(a=>({label:a,key:a,parts:types.map(t=>val(t,a,j)),tot:types.reduce((s,t)=>s+val(t,a,j),0),on:a===S.area}));
   const tot=cols.map((c,jj)=>({label:c,key:'',parts:types.map(t=>val(t,'IE',jj)),tot:types.reduce((s,t)=>s+val(t,'IE',jj),0),on:jj===j}));
   return `<div class="sec"><h2>Portfolio by scenario (MW)</h2><p class="muted">${j<0?'No match for this scenario.':'<b>'+esc(cols[j])+'</b>'}</p>
-  <div class="key">${types.map(t=>`<span><i style="background:${TC[t]||'#888'}"></i>${esc(t)}</span>`).join('')}</div>
-  <h3>Ireland total by scenario</h3>${bars(tot,{colors:types.map(t=>TC[t]||'#888'),fmt:x=>f0(x)+' MW',names:types})}
-  ${sel?`<h3>By area, selected scenario</h3>${bars(sel,{colors:types.map(t=>TC[t]||'#888'),fmt:x=>f0(x)+' MW',names:types})}`:''}
+  <div class="key">${types.map(t=>`<span><i style="background:${TC[t]||'#e599f7'}"></i>${esc(t)}</span>`).join('')}</div>
+  <h3>Ireland total by scenario</h3>${bars(tot,{colors:types.map(t=>TC[t]||'#e599f7'),fmt:x=>f0(x)+' MW',names:types})}
+  ${sel?`<h3>By area, selected scenario</h3>${bars(sel,{colors:types.map(t=>TC[t]||'#e599f7'),fmt:x=>f0(x)+' MW',names:types})}`:''}
   <h3>Full table</h3>${table('tGt',[{k:'t',l:'Type'},{k:'a',l:'Area'},...cols.map((c,jj)=>({k:'c'+jj,l:esc(c),n:1,v:r=>r.v[jj],f:r=>f0(r.v[jj])}))],D.gt.rows.map(r=>({t:r[0],a:r[1],v:r[2]})),{sort:{k:'t',d:1}})}</div>`};
 R.data=()=>{const un=D.dict.node.map((k,i)=>D.nodeLoc[i]&&D.nodeLoc[i][2]!=='approx'?null:D.dict.nodeName[i]).filter(Boolean);
-  return `<div class="sec"><h2>Load a newer report</h2><p class="muted">Drop an EirGrid ECP constraint Excel here. Read in your browser, nothing uploaded.</p>
+  return `<div class="sec"><h2>Load a newer report</h2><p class="muted">The repo checks <a href="https://www.eirgrid.ie/industry/customer-information/ecp-constraint-forecast-reports" target="_blank" rel="noopener">EirGrid's ECP reports page</a> every Monday and rebuilds from the latest Excel. To try one now, drop it here (read in your browser, nothing uploaded).</p>
   <div class="drop" id="drop"><input type="file" id="file" accept=".xlsx,.xlsm"><div id="status"></div></div></div>
   <div class="sec"><h2>What this page is built from</h2>
   <p><b>Report:</b> ${esc(D.meta.study)} constraint analysis, data freeze ${esc(D.meta.freeze||'–')}, file ${esc(D.meta.file)} (read ${esc(D.meta.parsed)}). ${D.r.length.toLocaleString()} result rows, ${D.p.length} projects, ${D.ct.rows.length} line/contingency pairs, ${D.rf.length} reinforcements, ${D.out.length} outages.</p>
@@ -502,6 +510,9 @@ function selectNode(ni){S.node=ni;S.tab='nodes';refresh();const l=D.nodeLoc[ni];
 function selectLine(line){S.line=line;const xs=D.ctm.filter(x=>x.line===line);const x=xs[0];const j=ctCol();const conts=xs.filter(y=>j<0||hoursRank(y.h[j])>0).map(y=>y.cm).filter(Boolean);highlight({...x.m,extra:conts},true);if(S.tab!=='lines'){S.tab='lines';render()}else render()}
 function wire(){
   $('fYear').addEventListener('change',e=>{S.year=+e.target.value;fillScen();refresh()});
+  $('fBtn').addEventListener('click',e=>{e.stopPropagation();const p=$('fPop'),o=p.hidden;p.hidden=!o;$('fBtn').setAttribute('aria-expanded',o)});
+  document.addEventListener('click',e=>{if(!$('fPop').hidden&&!e.target.closest('.fwrap')){$('fPop').hidden=true;$('fBtn').setAttribute('aria-expanded',false)}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fPop').hidden){$('fPop').hidden=true;$('fBtn').setAttribute('aria-expanded',false)}});
   $('fScen').addEventListener('change',e=>{S.scen=+e.target.value;refresh()});
   $('fArea').addEventListener('change',e=>{S.area=e.target.value;refresh()});
   $('fMetric').addEventListener('change',e=>{S.metric=e.target.value;drawNodes();render()});
