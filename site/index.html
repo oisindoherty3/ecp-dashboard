@@ -280,7 +280,7 @@ function buildFilters(){
   $('fMeth').innerHTML=D.dict.meth.map((m,i)=>`<button data-m="${i}">${esc(m)}</button>`).join('');
   $('tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-tab="${k}">${l}</button>`).join('');
 }
-function fillScen(){const list=D.combos.filter(c=>c.y===S.year);if(!list.some(c=>c.i===S.scen))S.scen=(list.find(c=>/^10%.*offshore$/i.test(c.name))||list.find(c=>/^100% ECP$/i.test(c.name))||list[0]).i;$('fScen').innerHTML=list.map(c=>`<option value="${c.i}">${esc(c.name)}</option>`).join('');$('fScen').value=S.scen}
+function fillScen(){const list=D.combos.filter(c=>c.y===S.year);if(!list.some(c=>c.i===S.scen))S.scen=(list.find(c=>/^initial 1$/i.test(c.name))||list.find(c=>/^10%.*offshore$/i.test(c.name))||list.find(c=>/^100% ECP$/i.test(c.name))||list[0]).i;$('fScen').innerHTML=list.map(c=>`<option value="${c.i}">${esc(c.name)}</option>`).join('');$('fScen').value=S.scen}
 function syncFilters(){$('fYear').value=S.year;fillScen();$('fArea').value=S.area;$('fMetric').value=S.metric;
   document.querySelectorAll('#fTypes .chip').forEach(b=>b.setAttribute('aria-pressed',S.types.has(+b.dataset.t)));
   document.querySelectorAll('#fMeth button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.meth));
@@ -334,7 +334,7 @@ function drawBinding(){layers.bind.clearLayers();BINDIDX=new Set();const j=ctCol
     const ar=[...new Set(m.lines.map(li=>{const L0=idx.lines[li];if(L0.area==null)L0.area=lineArea(L0.geo);return L0.area}).filter(Boolean))].join(' / ')||(m.straight?lineArea(m.straight):m.station?areaAt(m.station.lat,m.station.lon):'');
     const tip=`<b>${esc(a.x.line)}</b> ${areaTag(ar)}<ul class="tt"><li><b>${esc(pctRange(maxRange(a.x.line,j)))}</b> Time Overloaded (${esc(maxRange(a.x.line,j))} h)</li><li>${a.n} contingenc${a.n>1?'ies':'y'}</li></ul>`;
     for(const li of m.lines){const L0=idx.lines[li];const p=L.polyline(L0.geo,{color:kvc(L0.kv||kv),weight:w,opacity:1,lineCap:'round'});p.bindTooltip(tip,{sticky:true});p.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(p)}
-    if(m.straight){const p=L.polyline(m.straight,{color:col,weight:w,opacity:.9,dashArray:'6 5'});p.bindTooltip(tip+'<i>Not on TDP map, drawn straight</i>',{sticky:true});p.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(p)}
+    if(m.straight){const p=L.polyline(m.straight,{color:col,weight:w,opacity:.9});p.bindTooltip(tip+'<i>Not on TDP map, drawn straight</i>',{sticky:true});p.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(p)}
     if(m.station){const c=L.circleMarker([m.station.lat,m.station.lon],{radius:6+share*30,color:col,weight:2.5,fill:false});c.bindTooltip(tip);c.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(c)}}
 }
 function maxRange(line,j){let best='',b=0;for(const x of D.ctm)if(x.line===line){const h=hoursRank(x.h[j]);if(h>b){b=h;best=x.h[j]}}return best}
@@ -353,7 +353,7 @@ function legend(){const lab={dd:'Dispatch Down',sur:'Surplus',cur:'Curtailment',
   <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Width = % Overloaded</div>${S.aug?'<div class="ln"><i style="border-top:2px dashed #495057;width:18px"></i>Grid Augmentations</div>':''}`}
 function highlight(m,fit){layers.sel.clearLayers();if(!m)return;const pts=[];const st={color:cv('--sel'),weight:8,opacity:.75};
   for(const li of m.lines||[]){layers.sel.addLayer(L.polyline(idx.lines[li].geo,st));pts.push(...idx.lines[li].geo)}
-  if(m.straight){layers.sel.addLayer(L.polyline(m.straight,{...st,dashArray:'6 5'}));pts.push(...m.straight)}
+  if(m.straight){layers.sel.addLayer(L.polyline(m.straight,st));pts.push(...m.straight)}
   if(m.station){layers.sel.addLayer(L.circleMarker([m.station.lat,m.station.lon],{radius:12,color:cv('--sel'),weight:4,fill:false}));pts.push([m.station.lat,m.station.lon])}
   if(m.extra)for(const e of m.extra){for(const li of e.lines||[]){layers.sel.addLayer(L.polyline(idx.lines[li].geo,{color:cv('--ctg'),weight:5,opacity:.8,dashArray:'2 6'}));pts.push(...idx.lines[li].geo)}if(e.straight){layers.sel.addLayer(L.polyline(e.straight,{color:cv('--ctg'),weight:4,dashArray:'2 6'}));pts.push(...e.straight)}if(e.station){layers.sel.addLayer(L.circleMarker([e.station.lat,e.station.lon],{radius:10,color:cv('--ctg'),weight:3,fill:false}));pts.push([e.station.lat,e.station.lon])}}
   if(fit&&pts.length)map.fitBounds(L.latLngBounds(pts).pad(.6),{maxZoom:10})}
