@@ -72,6 +72,7 @@ p.muted{margin:0 0 8px}
 .tw.fit table{table-layout:fixed;width:100%;font-size:11.5px}.tw.fit td,.tw.fit th{padding:5px 4px;overflow-wrap:anywhere}
 .tw{overflow-y:auto;overflow-x:hidden;max-height:70vh;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:12.5px}
+th.nw,td.nw{white-space:nowrap}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{position:sticky;top:0;background:#e3e8ec;color:var(--mute);font-weight:600;font-size:11.5px;line-height:1.25;cursor:pointer;white-space:normal;vertical-align:bottom;user-select:none;z-index:1;border-bottom:1px solid var(--line)}
 th[aria-sort]{color:var(--ink)}th[aria-sort=ascending]::after{content:" ↑"}th[aria-sort=descending]::after{content:" ↓"}
@@ -92,6 +93,7 @@ tr.sel td{background:var(--selbg)}
 .legend .kv{display:flex;gap:8px;flex-wrap:wrap}.legend .kv i{display:inline-block;width:12px;border-top:3px solid;margin-right:3px;vertical-align:middle}
 .layers{position:absolute;right:12px;top:12px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:#343a40}
 #lyBtn{background:#ffffffeb;color:#212529;border-color:#ced4da;border-radius:10px;font-size:12.5px}#lyBtn[aria-expanded=true]{border-color:var(--glow);box-shadow:0 0 10px var(--glow2)}
+#augBtn{background:#ffffffeb;color:#495057;border-color:#ced4da;border-radius:10px;font-size:12.5px}#augBtn[aria-pressed=true]{color:#1f2428;border-color:var(--glow);box-shadow:0 0 10px var(--glow2);font-weight:700}.lyrow{display:flex;gap:6px}
 #lyPop{background:#fffffff2;border:1px solid #ced4da;border-radius:12px;padding:6px 12px}#lyPop[hidden]{display:none}
 .layers label{display:flex;gap:7px;align-items:center;min-height:23px;cursor:pointer;font-size:12px}
 .layers input{accent-color:#4fa8ff;margin:0}
@@ -122,6 +124,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .stk{margin:10px 0 14px}.stk .sh{display:flex;justify-content:space-between;align-items:baseline}.stk .sh h4{margin:0 0 6px}.stk .sh b{font-weight:700;font-size:13px}
 .stk .sb{display:flex;height:22px;border-radius:7px;overflow:hidden;gap:2px;box-shadow:0 0 12px #66d9e81a}.stk .sb s{min-width:3px}
 .stk .sk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:12.5px;color:var(--ink2)}.stk .sk span{white-space:nowrap}.stk .sk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}.stk .sk b{font-weight:700;color:var(--ink)}.stk .sk em{font-style:normal;color:var(--mute)}
+.hh line,.hh circle{opacity:0;pointer-events:none;transition:opacity .08s}.hh:hover line,.hh:hover circle{opacity:1}.hh rect[data-tip]:hover{filter:none}
 .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
 [data-tip]:hover{filter:brightness(1.15)}
 </style>
@@ -148,10 +151,9 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
  <div class="wrapmap">
   <div id="map" role="region" aria-label="Map of transmission nodes and lines"></div>
   <div id="loading">Loading the ECP report…</div>
-  <div class="layers" id="layers"><button id="lyBtn" aria-expanded="false" aria-controls="lyPop">Filters ▾</button><div id="lyPop" hidden>
+  <div class="layers" id="layers"><div class="lyrow"><button id="augBtn" aria-pressed="false" title="Show planned TDP works and new circuits as dashed lines">Grid augmentations</button><button id="lyBtn" aria-expanded="false" aria-controls="lyPop">Filters ▾</button></div><div id="lyPop" hidden>
    <label><input type="checkbox" id="lyLines" checked> Transmission lines</label>
    <label><input type="checkbox" id="lyBind" checked> Binding lines in scenario</label>
-   <label><input type="checkbox" id="lyCommit" checked> Grid augmentations</label>
    <label><input type="checkbox" id="lyNodes" checked> ECP nodes</label>
    <label><input type="checkbox" id="lyAreas" checked> Constraint areas A–K</label>
    <label><input type="checkbox" id="lyNames" checked> Node names</label>
@@ -289,7 +291,7 @@ function initMap(){
   map.on('dragstart',()=>{PANNED=true});map.on('click',()=>{if(Date.now()-HIT<400||!S.area||PANNED)return;S.area='';S.node=null;refresh();map.flyToBounds(HOME,{duration:.6})});
   const zc=()=>{const z=map.getZoom();map.getContainer().dataset.zl=z<7.5?0:z<8.25?1:z<9?2:z<9.75?3:4};map.on('zoomend',zc);zc();
   drawLines();
-  for(const [id,ly] of [['lyLines','lines'],['lyCommit','commit'],['lyBind','bind'],['lyNodes','nodes'],['lyAreas','areas'],['lyNames','names']])$(id).addEventListener('change',e=>{e.target.checked?layers[ly].addTo(map):layers[ly].remove();if(ly==='bind')drawLines()});
+  for(const [id,ly] of [['lyLines','lines'],['lyBind','bind'],['lyNodes','nodes'],['lyAreas','areas'],['lyNames','names']])$(id).addEventListener('change',e=>{e.target.checked?layers[ly].addTo(map):layers[ly].remove();if(ly==='bind')drawLines()});
 }
 const ATINT=['#4dabf7','#ff922b','#51cf66','#f06595','#9775fa','#fcc419','#20c997','#ff6b6b','#74c0fc','#a9e34b','#da77f2','#ffa94d'];
 function pipRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
@@ -310,10 +312,10 @@ const kvc=kv=>cv(kv>=400?'--kv400':kv>=275?'--kv275':kv>=220?'--kv220':'--kv110'
 function drawLines(){layers.lines.clearLayers();layers.commit.clearLayers();
   for(const l of idx.lines){const ug=l.layer===1||l.layer===3,kind=l.kind||'existing',c=kvc(l.kv),w=KVW[l.kv]||1.3;
     const what=l.rf?`${esc(l.rf[1])}: ${esc(l.rf[2])}${l.rf[3]?' ('+esc(l.rf[3])+')':''}`:'';
-    if(kind==='new'){const pl=L.polyline(l.geo,{color:c,weight:w,opacity:.8});if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${areaTag(l.area)}<br>Grid augmentation: new circuit ${esc(l.cp)}${what?'<br>'+what:''}`,{sticky:true});layers.commit.addLayer(pl);layers.commit.addLayer(L.polyline(l.geo,{color:'#ffffff',weight:1.4,opacity:.9,dashArray:'5 5',interactive:false}));continue}
-    const pl=L.polyline(l.geo,{color:c,weight:w,opacity:map.hasLayer(layers.bind||L.layerGroup())?.45:.95,dashArray:ug?'3 4':null});
-    if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'} ${areaTag(l.area)}${kind==='works'?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
-    if(kind==='works'){const o=L.polyline(l.geo,{color:'#ffffff',weight:1.4,opacity:.9,dashArray:'5 5',interactive:false});layers.commit.addLayer(o)}}
+    if(kind==='new'){if(!S.aug)continue;const pl=L.polyline(l.geo,{color:c,weight:w+.6,opacity:.95,dashArray:'8 6'});if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${areaTag(l.area)}<br>Grid augmentation: new circuit ${esc(l.cp)}${what?'<br>'+what:''}`,{sticky:true});layers.lines.addLayer(pl);continue}
+    const aw=kind==='works'&&S.aug;const pl=L.polyline(l.geo,{color:c,weight:aw?w+.6:w,opacity:aw?.95:map.hasLayer(layers.bind||L.layerGroup())?.45:.95,dashArray:aw?'8 6':ug?'3 4':null});
+    if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'} ${areaTag(l.area)}${kind==='works'&&S.aug?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
+  }
   for(const s of TDP.s){if(s[2]<110)continue;const c=kvc(s[2]);const m=L.circleMarker([s[4],s[5]],{radius:s[2]>=220?3.2:2.2,color:c,weight:1,fillColor:c,fillOpacity:1});m.bindTooltip(`${esc(s[1])} ${s[2]} kV station${s[0]?' (works planned'+(s[3]?' '+esc(s[3]):'')+')':''}`);layers.lines.addLayer(m)}
 }
 function drawBinding(){layers.bind.clearLayers();const j=ctCol();map&&map.getContainer().classList.toggle('dimgrid',j>=0&&map.hasLayer(layers.bind));if(j<0)return;
@@ -338,7 +340,7 @@ function legend(){const lab={dd:'Dispatch Down',sur:'Surplus',cur:'Curtailment',
   $('legend').innerHTML=`<div class="ln"><span class="ndot" style="background:${RAMP[3]}"></span><b>${lab}</b></div><div class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="ends"><span>0</span><span>${mx}</span></div>
   <div class="ln"><span class="ndot sm"></span><span class="ndot"></span>Radius = Connected MW</div>
   <div class="ln kv"><span><i style="border-color:var(--kv110)"></i>110</span><span><i style="border-color:var(--kv220)"></i>220</span><span><i style="border-color:var(--kv275)"></i>275</span><span><i style="border-color:var(--kv400)"></i>400 kV</span></div>
-  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Line Width = % Time Overloaded</div><div class="ln"><i style="border-top:2px dashed #495057;width:18px"></i>Grid Augmentations</div>`}
+  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Line Width = % Time Overloaded</div>${S.aug?'<div class="ln"><i style="border-top:2px dashed #495057;width:18px"></i>Grid Augmentations</div>':''}`}
 function highlight(m,fit){layers.sel.clearLayers();if(!m)return;const pts=[];const st={color:cv('--sel'),weight:8,opacity:.75};
   for(const li of m.lines||[]){layers.sel.addLayer(L.polyline(idx.lines[li].geo,st));pts.push(...idx.lines[li].geo)}
   if(m.straight){layers.sel.addLayer(L.polyline(m.straight,{...st,dashArray:'6 5'}));pts.push(...m.straight)}
@@ -350,7 +352,7 @@ function highlight(m,fit){layers.sel.clearLayers();if(!m)return;const pts=[];con
 function table(id,cols,rows,opt={}){const st=S.sort[id]||opt.sort||{k:cols[0].k,d:-1};S.sort[id]=st;const c=cols.find(c=>c.k===st.k)||cols[0];
   const val=r=>c.v?c.v(r):r[c.k];rows=rows.slice().sort((a,b)=>{const x=val(a),y=val(b);if(typeof x==='number'||typeof y==='number')return((x??-1e18)-(y??-1e18))*st.d;return String(x??'').localeCompare(String(y??''),'en',{numeric:true})*st.d});
   const lim=opt.limit||1500;const more=rows.length>lim?`<p class="muted">Showing ${lim} of ${rows.length}. Search to narrow.</p>`:'';
-  return `<div class="tw"><table id="${id}"><thead><tr>${cols.map(x=>`<th class="${x.n?'n':''}" data-k="${x.k}" ${x.k===st.k?`aria-sort="${st.d>0?'ascending':'descending'}"`:''}>${x.l}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,lim).map(r=>`<tr data-id="${esc(opt.id?opt.id(r):'')}" class="${opt.sel&&opt.sel(r)?'sel':''}">${cols.map(x=>`<td class="${x.n?'n':''}">${x.f?x.f(r):esc(val0(x,r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${more}`}
+  return `<div class="tw"><table id="${id}"><thead><tr>${cols.map(x=>`<th class="${x.n?'n':''}${x.nw?' nw':''}" data-k="${x.k}" ${x.k===st.k?`aria-sort="${st.d>0?'ascending':'descending'}"`:''}>${x.l}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,lim).map(r=>`<tr data-id="${esc(opt.id?opt.id(r):'')}" class="${opt.sel&&opt.sel(r)?'sel':''}">${cols.map(x=>`<td class="${x.n?'n':''}${x.nw?' nw':''}">${x.f?x.f(r):esc(val0(x,r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${more}`}
 const val0=(c,r)=>c.v?c.v(r):r[c.k];
 function bars(rows,opt){ // rows:[{label,parts,tot,key,on,title}]; opt.names labels the parts
   const mx=Math.max(1e-9,...rows.map(r=>r.tot));const pf=opt.pfmt||opt.fmt;
@@ -432,7 +434,7 @@ R.lines=()=>{const j=ctCol();const q=(S.q.lines||'').toLowerCase();
   const nm=rows.filter(r=>r.map).length;
   return `<div class="sec"><h2>Binding lines</h2><p class="muted"><b>${esc(D.ct.cols[j][0]+' '+D.ct.cols[j][1])}</b> · ${nm}/${rows.length} on map. Click to show line and contingency.</p>
   <div class="tools"><input type="search" id="qLines" placeholder="Find a line or station" value="${esc(S.q.lines||'')}" aria-label="Find a line"><label><input type="checkbox" id="bindOnly" ${S.bindOnly?'checked':''}> Binding only</label></div>
-  ${table('tLines',[{k:'line',l:'Overloaded line'},{k:'cont',l:'Contingency'},{k:'hr',l:'% of year',n:1,f:r=>`<span title="${esc(r.h)} hours">${esc(pctRange(r.h))}</span>`},{k:'n',l:'Scenarios binding',n:1},{k:'map',l:'On map',f:r=>r.map?'<span class="pill ok">Yes</span>':'<span class="pill no">No</span>'}],rows,{sort:{k:'hr',d:-1},id:r=>r.i,sel:r=>r.line===S.line})}
+  ${table('tLines',[{k:'line',l:'Overloaded line'},{k:'cont',l:'Contingency'},{k:'hr',l:'% Time Overloading',n:1,nw:1,f:r=>`<span title="${esc(r.h)} hours">${esc(pctRange(r.h))}</span>`},{k:'n',l:'Scenarios binding',n:1},{k:'map',l:'On map',f:r=>r.map?'<span class="pill ok">Yes</span>':'<span class="pill no">No</span>'}],rows,{sort:{k:'hr',d:-1},id:r=>r.i,sel:r=>r.line===S.line})}
   <h3>All scenarios</h3><p class="muted">% of year. Hover for hours.</p>${table('tLinesAll',[{k:'line',l:'Line'},{k:'cont',l:'Contingency'},...D.ct.cols.map((c,jj)=>({k:'c'+jj,l:esc(c[0]+' '+c[1].replace(/ECP |Offshore/g,'').trim()),n:1,v:r=>hoursRank(r.x.h[jj]),f:r=>r.x.h[jj]?`<span title="${esc(r.x.h[jj])} hours">${esc(pctRange(r.x.h[jj]))}</span>`:''}))],rows,{sort:{k:'c'+j,d:-1},id:r=>r.i})}</div>`};
 R.reinf=()=>{const q=(S.q.rf||'').toLowerCase();let rows=D.rfm.map((x,i)=>({i,area:x.r[0],type:x.r[1],name:x.r[2],year:x.r[3],cp:x.r[4],map:x.hits.length?'by CP number':x.m&&(x.m.lines.length||x.m.straight)?'by name':''})).filter(r=>(!S.area||r.area===S.area)&&(!q||(r.name+' '+r.cp+' '+r.type).toLowerCase().includes(q))&&(!S.reinfYear||!r.year||r.year<=S.year));
   const byY=[...new Set(D.rf.map(r=>r[3]))].sort().map(y=>({label:String(y),key:'',parts:[D.rf.filter(r=>r[3]===y&&(!S.area||r[0]===S.area)).length],tot:D.rf.filter(r=>r[3]===y&&(!S.area||r[0]===S.area)).length}));
@@ -456,7 +458,7 @@ function lineChart(series,opt={}){const W=opt.w||600,H=opt.h||300,ml=40,mr=10,mt
   for(let h=0;h<24;h+=3)g+=`<text x="${X(h)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#6a737c">${String(h).padStart(2,'0')}:00</text>`;
   g+=`<text x="${ml+4}" y="${mt+10}" font-size="12.5" font-weight="700" fill="#12d67a" style="filter:drop-shadow(0 0 3px #12d67a) drop-shadow(0 0 6px #12d67a88)">▲ Import</text><text x="${ml+4}" y="${mt+ih-4}" font-size="12.5" font-weight="700" fill="#ff2e63" style="filter:drop-shadow(0 0 3px #ff2e63) drop-shadow(0 0 6px #ff2e6388)">▼ Export</text>`;
   const paths=series.map(x=>`<polyline fill="none" stroke="${x.c}" stroke-width="2" stroke-linejoin="round" points="${x.v.map((v,h)=>X(h).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"></polyline>`).join('');
-  const hov=Array.from({length:24},(_,h)=>`<rect x="${X(h)-iw/46}" y="${mt}" width="${iw/23}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${String(h).padStart(2,'0')}:00</b><ul class=\"tt\">${series.map(x=>`<li><i class=\"dot\" style=\"background:${x.c}\"></i>${esc(x.l)}: ${f0(Math.abs(x.v[h]))} MW ${x.v[h]>=0?'import':'export'}</li>`).join('')}</ul>`)}"></rect>`).join('');
+  const hov=Array.from({length:24},(_,h)=>`<g class="hh"><rect x="${X(h)-iw/46}" y="${mt}" width="${iw/23}" height="${ih}" fill="transparent" data-tip="${esc(`<b>${String(h).padStart(2,'0')}:00</b><ul class=\"tt\">${series.map(x=>`<li><i class=\"dot\" style=\"background:${x.c}\"></i>${esc(x.l)}: <b style=\"color:${x.v[h]>=0?'#0ca678':'#e03131'}\">${f0(Math.abs(x.v[h]))} MW ${x.v[h]>=0?'Import':'Export'}</b></li>`).join('')}</ul>`)}"></rect><line x1="${X(h)}" x2="${X(h)}" y1="${mt}" y2="${mt+ih}" stroke="#adb5bd" stroke-dasharray="2 3"/>${series.map(x=>`<circle cx="${X(h)}" cy="${Y(x.v[h])}" r="4.5" fill="${x.c}" stroke="#fff" stroke-width="1.5"/>`).join('')}</g>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opt.title||'line chart')}" style="display:block">${g}${paths}${hov}</svg><div class="key" style="margin-top:2px">${series.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.key||x.l)}</span>`).join('')}</div>`}
 function icFor(){if(!D.ic||!D.ic.sc.length)return null;const n=D.dict.scen[S.scen];return D.ic.sc.find(x=>x[0]===S.year&&sk(x[1])===sk(n))||D.ic.sc.find(x=>x[0]===S.year&&sk(x[1])===skBase(n))||null}
 R.assume=()=>{
@@ -475,7 +477,7 @@ R.assume=()=>{
   return `<div class="sec"><h2>Interconnector flows, average day</h2>
   ${ic?`<p class="muted"><b>${ic[0]} ${esc(ic[1])}</b> · Same for surplus, curtailment and constraint runs.</p>
   ${lineChart(icSeries,{title:'Average interconnector flow by hour'})}
-  <div class="kpis" style="margin-top:10px"><div class="kpi">${(()=>{const v=net.reduce((a,v)=>a+v,0)/24;return `<b>${f0(Math.abs(v))} MW ${v>=0?'Import':'Export'}</b>`})()}<span>Avg net flow</span></div><div class="kpi"><b>${pc(ic[3]/ic[4])}</b><span>Hours with surplus DD</span></div></div>`:'<p class="muted">The report has no interconnector flows for this scenario.</p>'}</div>
+  <div class="kpis" style="margin-top:10px"><div class="kpi">${(()=>{const v=net.reduce((a,v)=>a+v,0)/24;return `<b>${f0(Math.abs(v))} MW <span style="color:${v>=0?'#0ca678':'#e03131'}">${v>=0?'Import':'Export'}</span></b>`})()}<span>Avg net flow</span></div><div class="kpi"><b>${pc(ic[3]/ic[4])}</b><span>Hours with surplus DD</span></div></div>`:'<p class="muted">The report has no interconnector flows for this scenario.</p>'}</div>
   <div class="sec"><h2>Projects by technology and processing</h2><p class="muted">All ${D.p.length} projects in the report, MEC.</p>
   <div class="pies"><div><h4>By technology</h4>${pie(techs.map(t=>({l:t,v:mw(p=>(p[3]||'Other')===t),c:techCol(t)})),{fmt:x=>f0(x)+' MW',r:56})}</div>
   <div><h4>By priority status</h4>${pie(prios.map(t=>({l:t,v:mw(p=>(p[9]||'Unknown')===t),c:prioC(t)})).sort((a,b)=>b.v-a.v),{fmt:x=>f0(x)+' MW',r:56})}</div></div>
@@ -529,6 +531,7 @@ function selectNode(ni){HIT=Date.now();S.node=ni;S.tab='nodes';refresh();const l
 function selectLine(line){HIT=Date.now();S.line=line;const xs=D.ctm.filter(x=>x.line===line);const x=xs[0];const j=ctCol();const conts=xs.filter(y=>j<0||hoursRank(y.h[j])>0).map(y=>y.cm).filter(Boolean);highlight({...x.m,extra:conts},true);if(S.tab!=='lines'){S.tab='lines';render()}else render()}
 function wire(){
   $('fYear').addEventListener('change',e=>{S.year=+e.target.value;fillScen();refresh()});
+  $('augBtn').addEventListener('click',()=>{S.aug=!S.aug;$('augBtn').setAttribute('aria-pressed',S.aug);drawLines();drawBinding();legend()});
   $('lyBtn').addEventListener('click',e=>{e.stopPropagation();const p=$('lyPop'),o=p.hidden;p.hidden=!o;$('lyBtn').setAttribute('aria-expanded',o)});
   document.addEventListener('click',e=>{if(!$('lyPop').hidden&&!e.target.closest('.layers')){$('lyPop').hidden=true;$('lyBtn').setAttribute('aria-expanded',false)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lyPop').hidden){$('lyPop').hidden=true;$('lyBtn').setAttribute('aria-expanded',false)}});
