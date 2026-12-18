@@ -30,16 +30,16 @@ h1{font-size:15px;line-height:1.2;font-weight:700;margin:0;letter-spacing:-.01em
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--glow);font-weight:600;text-shadow:0 0 10px #66d9e888;box-shadow:0 6px 10px -8px var(--glow)}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 16px;border-top:1px solid var(--line)}
 .frow{display:contents}
-.frow label{display:flex;align-items:center;gap:9px;font-size:17px;color:var(--mute);font-weight:600}
-.frow select{max-width:390px}
-.filters{gap:12px 21px;padding:12px 16px}
-.filters select,.filters button{font-size:19.5px;min-height:45px;padding:6px 14px;border-radius:9px}
-.filters .seg button{min-height:36px;font-size:18px;padding:2px 15px}
-.filters .chip{border-radius:999px;font-size:18px;min-height:39px;padding:3px 15px}
-.filters select{padding-right:36px;background-position:right 13px center}
+.frow label{display:flex;align-items:center;gap:calc(6px*var(--hs));font-size:calc(11.5px*var(--hs));color:var(--mute);font-weight:600;white-space:nowrap}
+.frow select{max-width:calc(260px*var(--hs))}
+.filters{--hs:1;gap:8px calc(14px*var(--hs));padding:calc(8px*var(--hs)) 16px}
+.filters select,.filters button{font-size:calc(13px*var(--hs));min-height:calc(30px*var(--hs));padding:calc(4px*var(--hs)) calc(9px*var(--hs));border-radius:calc(6px*var(--hs))}
+.filters .seg button{min-height:calc(24px*var(--hs));font-size:calc(12px*var(--hs));padding:1px calc(10px*var(--hs))}
+.filters .chip{border-radius:999px;font-size:calc(12px*var(--hs));min-height:calc(26px*var(--hs));padding:2px calc(10px*var(--hs))}
+.filters select{padding-right:calc(26px*var(--hs));background-position:right calc(9px*var(--hs)) center}
 #fYear,#fScen{border:1.5px solid #22b8cf;background-color:#f3fdff;font-weight:700;color:#0b4f5c;box-shadow:0 0 0 1px #66d9e866,0 0 12px #3bc9db88,0 0 22px #66d9e844;transition:box-shadow .2s}
 #fYear:hover,#fScen:hover,#fYear:focus,#fScen:focus{box-shadow:0 0 0 1px #66d9e8aa,0 0 16px #3bc9dbbb,0 0 30px #66d9e866}
-#fScen{min-width:345px}
+#fScen{min-width:calc(230px*var(--hs))}
 .frow label:has(#fYear),.frow label:has(#fScen){color:#0c8599;font-weight:700}
 select,input[type=search],button{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:6px;min-height:30px;padding:4px 9px}
 select{appearance:none;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238b939b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;padding-right:26px}
@@ -323,15 +323,16 @@ function drawLines(){layers.lines.clearLayers();layers.commit.clearLayers();
     const what=l.rf?`${esc(l.rf[1])}: ${esc(l.rf[2])}${l.rf[3]?' ('+esc(l.rf[3])+')':''}`:'';
     if(kind==='new'){if(!S.aug)continue;const pl=L.polyline(l.geo,{color:c,weight:w+.6,opacity:.95,dashArray:'8 6'});if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${areaTag(l.area)}<br>Grid augmentation: new circuit ${esc(l.cp)}${what?'<br>'+what:''}`,{sticky:true});layers.lines.addLayer(pl);continue}
     const aw=kind==='works'&&S.aug;const pl=L.polyline(l.geo,{color:c,weight:aw?w+.6:w,opacity:aw?.95:map.hasLayer(layers.bind||L.layerGroup())?.45:.95,dashArray:aw?'8 6':ug?'3 4':null});
-    if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'} ${areaTag(l.area)}${kind==='works'&&S.aug?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
+    if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(()=>`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'} ${areaTag(l.area)}${ctCol()>=0&&!BINDIDX.has(l.i)?'<br><span style="color:#6a737c">0% Time Overloaded</span>':''}${kind==='works'&&S.aug?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
   }
   for(const s of TDP.s){if(s[2]<110)continue;const c=kvc(s[2]);const m=L.circleMarker([s[4],s[5]],{radius:s[2]>=220?3.2:2.2,color:c,weight:1,fillColor:c,fillOpacity:1});m.bindTooltip(`${esc(s[1])} ${s[2]} kV station${s[0]?' (works planned'+(s[3]?' '+esc(s[3]):'')+')':''}`);layers.lines.addLayer(m)}
 }
-function drawBinding(){layers.bind.clearLayers();const j=ctCol();map&&map.getContainer().classList.toggle('dimgrid',j>=0&&map.hasLayer(layers.bind));if(j<0)return;
+let BINDIDX=new Set();
+function drawBinding(){layers.bind.clearLayers();BINDIDX=new Set();const j=ctCol();map&&map.getContainer().classList.toggle('dimgrid',j>=0&&map.hasLayer(layers.bind));if(j<0)return;
   const agg=new Map();for(const x of D.ctm){const h=hoursRank(x.h[j]);if(!h)continue;const a=agg.get(x.line)||{x,h:0,hm:0,n:0};if(h>a.h){a.h=h;a.hm=hoursMid(x.h[j])}a.n++;agg.set(x.line,a)}
-  for(const a of agg.values()){const m=a.x.m,share=a.hm/8760;const kv=a.x.c.kv||(m.lines[0]!=null?idx.lines[m.lines[0]].kv:110);const col=kvc(kv);const w=(KVW[kv]||1.3)+.4+share*6;
+  for(const a of agg.values()){const m=a.x.m,share=a.hm/8760;for(const li of m.lines)BINDIDX.add(li);const kv=a.x.c.kv||(m.lines[0]!=null?idx.lines[m.lines[0]].kv:110);const col=kvc(kv);const w=(KVW[kv]||1.3)+.4+share*6;
     const ar=[...new Set(m.lines.map(li=>{const L0=idx.lines[li];if(L0.area==null)L0.area=lineArea(L0.geo);return L0.area}).filter(Boolean))].join(' / ')||(m.straight?lineArea(m.straight):m.station?areaAt(m.station.lat,m.station.lon):'');
-    const tip=`<b>${esc(a.x.line)}</b> ${areaTag(ar)}<ul class="tt"><li>Constrained <b>${esc(pctRange(maxRange(a.x.line,j)))}</b> of year</li><li>${esc(maxRange(a.x.line,j))} h</li><li>${a.n} contingenc${a.n>1?'ies':'y'}</li></ul>`;
+    const tip=`<b>${esc(a.x.line)}</b> ${areaTag(ar)}<ul class="tt"><li><b>${esc(pctRange(maxRange(a.x.line,j)))}</b> Time Overloaded (${esc(maxRange(a.x.line,j))} h)</li><li>${a.n} contingenc${a.n>1?'ies':'y'}</li></ul>`;
     for(const li of m.lines){const L0=idx.lines[li];const p=L.polyline(L0.geo,{color:kvc(L0.kv||kv),weight:w,opacity:1,lineCap:'round'});p.bindTooltip(tip,{sticky:true});p.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(p)}
     if(m.straight){const p=L.polyline(m.straight,{color:col,weight:w,opacity:.9,dashArray:'6 5'});p.bindTooltip(tip+'<i>Not on TDP map, drawn straight</i>',{sticky:true});p.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(p)}
     if(m.station){const c=L.circleMarker([m.station.lat,m.station.lon],{radius:6+share*30,color:col,weight:2.5,fill:false});c.bindTooltip(tip);c.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(c)}}
@@ -533,6 +534,7 @@ function fitPanel(){const app=document.querySelector('.app'),p=$('panel');const 
   const w=Math.min(need,Math.round(innerWidth*.56));app.style.setProperty('--pw',w+'px');
   for(const tw of p.querySelectorAll('.tw')){const t=tw.querySelector('table');if(t&&t.scrollWidth>tw.clientWidth+1)tw.classList.add('fit')}
   if(prev!==w+'px'&&map)setTimeout(()=>map.invalidateSize(),0)}
+function fitHead(){const f=document.querySelector('.filters');if(!f)return;const kids=()=>[...f.querySelectorAll('label,.chips,.seg,#fTypes,#fMeth')].filter(e=>e.offsetParent);let hs=1.6;f.style.setProperty('--hs',hs);const one=()=>{const k=kids();if(!k.length)return true;const t=k.map(e=>e.getBoundingClientRect());const top=Math.min(...t.map(r=>r.top)),bot=Math.max(...t.map(r=>r.bottom));return t.every(r=>r.top<top+r.height*.6)&&bot-top<Math.max(...t.map(r=>r.height))*1.4};while(hs>.8&&!one()){hs=+(hs-.05).toFixed(2);f.style.setProperty('--hs',hs)}if(map)map.invalidateSize()}
 function render(){syncFilters();const html=R[S.tab]();const [top,bot]=html.split('<!--BOTTOM-->');$('body').innerHTML=top;$('bottom').innerHTML=bot||'';const app=document.querySelector('.app');const was=app.classList.contains('proj');app.classList.toggle('proj',!!bot);if(was!==!!bot&&map)setTimeout(()=>map.invalidateSize(),0);$('panel').querySelector('.body');fitPanel();save()}
 (function(){const t=document.getElementById('tip');document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('.panel [data-tip]');if(!el){t.style.display='none';return}t.innerHTML=el.getAttribute('data-tip');t.style.display='block';const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-6)x=e.clientX-w-14;if(y+h>innerHeight-6)y=e.clientY-h-14;t.style.left=x+'px';t.style.top=y+'px'});document.addEventListener('scroll',()=>t.style.display='none',true)})();
 function refresh(){if(layers.areas)drawAreas();drawNodes();drawBinding();render()}
@@ -549,7 +551,7 @@ function wire(){
   $('fMetric').addEventListener('change',e=>{S.metric=e.target.value;drawNodes();render()});
   $('fTypes').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=+b.dataset.t;if(S.types.has(t)&&S.types.size>1)S.types.delete(t);else S.types.add(t);refresh()});
   $('fMeth').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.meth=+b.dataset.m;refresh()});
-  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fitPanel,150)});
+  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fitHead();fitPanel()},150)});
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;render();$('panel').scrollTo({top:0})});
   const body=document.querySelector('.app');
   body.addEventListener('click',e=>{
@@ -578,7 +580,7 @@ async function loadFile(f){const st=$('status');const say=t=>{if($('status'))$('
   try{say('Loading the Excel reader…');await loadXLSX();say(`Reading ${f.name} (${(f.size/1e6).toFixed(1)} MB)…`);const buf=await f.arrayBuffer();
     const names=XLSX.read(buf,{type:'array',bookSheets:true}).SheetNames;const keep=names.filter(n=>!/figures|helper/i.test(n));
     const wb=XLSX.read(buf,{type:'array',sheets:keep});const nd=ECPParser.parse(XLSX,wb,f.name);
-    D=nd;prep();S.year=D.years.includes(S.year)?S.year:D.years[D.years.length-1];S.types=new Set(D.dict.type.map((_,i)=>i));S.node=null;S.line=null;S.area='';buildFilters();fillScen();$('meta').innerHTML=metaLine();layers.sel.clearLayers();refresh();
+    D=nd;prep();S.year=D.years.includes(S.year)?S.year:D.years[D.years.length-1];S.types=new Set(D.dict.type.map((_,i)=>i));S.node=null;S.line=null;S.area='';buildFilters();fillScen();$('meta').innerHTML=metaLine();layers.sel.clearLayers();refresh();fitHead();
     const un=D.dict.node.filter((k,i)=>!D.nodeLoc[i]||D.nodeLoc[i][2]==='approx').length;say(`Loaded ${D.meta.study}: ${D.r.length.toLocaleString()} results, ${D.p.length} projects. ${un} nodes have no known location.${D.warn.length?' '+D.warn.join(' '):''}`);
   }catch(err){say('Could not read that file: '+err.message)}}
 function metaLine(){$('title').textContent=`${D.meta.study||'ECP'} Constraint Map`;return ''}
@@ -589,7 +591,7 @@ async function start(saved){
     D=d;TDP=t;NODES=n;GEO=g;AREAS=ar;buildIndex();prep();
     S.year=D.years.includes(2031)?2031:D.years[0];S.types=new Set(D.dict.type.map((_,i)=>i));
     if(saved&&saved.year){Object.assign(S,{...saved,types:new Set(saved.types||[...S.types])})}
-    buildFilters();fillScen();$('meta').innerHTML=metaLine();initMap();wire();refresh();$('loading').remove();
+    buildFilters();fillScen();$('meta').innerHTML=metaLine();initMap();wire();refresh();$('loading').remove();fitHead();
   }catch(e){$('loading').textContent='Could not load: '+e.message}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
