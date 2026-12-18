@@ -197,7 +197,7 @@ let NODEREND,AREND,D,TDP,NODES,GEO,AREAS=null,map,layers={},idx={};
 const sk=s=>ECPParser.scenKey(s);
 const skBase=s=>sk(s).replace(/maintenance/g,'');
 function scenRank(s){s=s.toLowerCase();let r=s.includes('initial 1')?1:s.includes('initial 2')?(s.includes('offshore')?3:2):s.startsWith('10%')?4:s.startsWith('20%')?(s.includes('2.6')?6:5):s.startsWith('100%')?(s.includes('4.7')?8:7):9;if(/maint|battery|less|reduced/.test(s))r+=.5;if(/less|reduced inter/.test(s))r+=.2;return r}
-function pctRange(v){if(v===0||v==='0'||v==null||v==='')return '0%';const s=String(v).trim(),y=8760,f=h=>{const p=h/y*100;return(p<10?p.toFixed(1):Math.round(p))+'%'};let m;if(m=s.match(/^<\s*(\d+)/))return 'under '+f(+m[1]);if(m=s.match(/^>\s*(\d+)/))return 'over '+f(+m[1]);if(m=s.match(/^(\d+)\s*-\s*(\d+)/))return f(+m[1])+'–'+f(+m[2]);if(m=s.match(/^(\d+)/))return f(+m[1]);return s}
+function pctRange(v){if(v===0||v==='0'||v==null||v==='')return '0%';const s=String(v).trim(),y=8760,f=h=>{const p=h/y*100;return(p<10?p.toFixed(1):Math.round(p))+'%'};let m;if(m=s.match(/^<\s*(\d+)/))return '<'+f(+m[1]);if(m=s.match(/^>\s*(\d+)/))return '>'+f(+m[1]);if(m=s.match(/^(\d+)\s*-\s*(\d+)/))return f(+m[1])+'–'+f(+m[2]);if(m=s.match(/^(\d+)/))return f(+m[1]);return s}
 function hoursMid(v){if(v===0||v==='0'||v==null||v==='')return 0;const s=String(v).trim();let m;if(m=s.match(/^<\s*(\d+)/))return +m[1]/2;if(m=s.match(/^>\s*(\d+)/))return +m[1];if(m=s.match(/^(\d+)\s*-\s*(\d+)/))return(+m[1]+ +m[2])/2;return parseFloat(s)||0}
 function hoursRank(v){if(v===0||v==='0'||v===''||v==null)return 0;const s=String(v);if(s.startsWith('<'))return 1;const m=s.match(/(\d+)/);if(!m)return 0;return 1+(+m[1])/250+(s.startsWith('>')?1:0)}
 
