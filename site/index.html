@@ -323,7 +323,7 @@ function drawLines(){layers.lines.clearLayers();layers.commit.clearLayers();
     const what=l.rf?`${esc(l.rf[1])}: ${esc(l.rf[2])}${l.rf[3]?' ('+esc(l.rf[3])+')':''}`:'';
     if(kind==='new'){if(!S.aug)continue;const pl=L.polyline(l.geo,{color:c,weight:w+.6,opacity:.95,dashArray:'8 6'});if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${areaTag(l.area)}<br>Grid augmentation: new circuit ${esc(l.cp)}${what?'<br>'+what:''}`,{sticky:true});layers.lines.addLayer(pl);continue}
     const aw=kind==='works'&&S.aug;const pl=L.polyline(l.geo,{color:c,weight:aw?w+.6:w,opacity:aw?.95:map.hasLayer(layers.bind||L.layerGroup())?.45:.95,dashArray:aw?'8 6':ug?'3 4':null});
-    if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(()=>`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'} ${areaTag(l.area)}${ctCol()>=0&&!BINDIDX.has(l.i)?'<br><span style="color:#6a737c">0% Time Overloaded</span>':''}${kind==='works'&&S.aug?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
+    if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(()=>`<b>${esc(l.name)}</b> · ${l.kv} kV ${areaTag(l.area)}${ctCol()>=0&&!BINDIDX.has(l.i)?'<br><span style="color:#6a737c">0% Time Overloaded</span>':''}${kind==='works'&&S.aug?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
   }
   for(const s of TDP.s){if(s[2]<110)continue;const c=kvc(s[2]);const m=L.circleMarker([s[4],s[5]],{radius:s[2]>=220?3.2:2.2,color:c,weight:1,fillColor:c,fillOpacity:1});m.bindTooltip(`${esc(s[1])} ${s[2]} kV station${s[0]?' (works planned'+(s[3]?' '+esc(s[3]):'')+')':''}`);layers.lines.addLayer(m)}
 }
