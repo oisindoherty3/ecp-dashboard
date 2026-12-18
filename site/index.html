@@ -42,7 +42,7 @@ button{cursor:pointer}button:hover{background:var(--hover)}
 .seg button[aria-pressed=true]{background:var(--line2);color:var(--ink);font-weight:600}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* main: map + panel */
-.app{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 640px;grid-template-rows:minmax(0,1fr);gap:10px;padding:0 10px 10px;min-height:0}
+.app{flex:1;display:grid;grid-template-columns:minmax(0,1fr) var(--pw,640px);grid-template-rows:minmax(0,1fr);gap:10px;padding:0 10px 10px;min-height:0}
 .app.proj{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 #bottom{display:none}.app.proj #bottom{display:block;grid-column:1/-1;overflow:auto;background:var(--panel);border-radius:14px}
 .app.proj #bottom{display:flex;flex-direction:column;overflow:hidden}.app.proj #bottom>.sec{flex:1;min-height:0;display:flex;flex-direction:column}.app.proj #bottom .tw{flex:1;min-height:0;max-height:none}
@@ -64,12 +64,13 @@ p.muted{margin:0 0 8px}
 .bars .r{display:grid;grid-template-columns:minmax(80px,30%) minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:13px;padding:3px 4px;margin:0 -4px;border-radius:4px;cursor:pointer;color:var(--ink2)}
 .bars .r span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bars .r.on{font-weight:700;color:var(--ink);background:var(--selbg)}.bars .r:hover{background:var(--hover)}
-.bars .t{height:13px;background:var(--track);border-radius:2px;display:flex;overflow:hidden}
-.bars .t s{display:block;height:100%}
+.bars .t{height:14px;background:#e3e8ec99;border-radius:7px;display:flex;gap:2px;overflow:hidden}
+.bars .t s{display:block;height:100%;opacity:.72;border-radius:4px;transition:opacity .15s}.bars .r:hover .t s,.bars .r.on .t s{opacity:.95}
 .bars .v{text-align:right;color:var(--ink)}
 .key{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--mute);margin:4px 0 8px}
 .key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.tw{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+.tw.fit table{table-layout:fixed;width:100%;font-size:11.5px}.tw.fit td,.tw.fit th{padding:5px 4px;overflow-wrap:anywhere}
+.tw{overflow-y:auto;overflow-x:hidden;max-height:70vh;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:12.5px}
 th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{position:sticky;top:0;background:#e3e8ec;color:var(--mute);font-weight:600;font-size:11.5px;line-height:1.25;cursor:pointer;white-space:normal;vertical-align:bottom;user-select:none;z-index:1;border-bottom:1px solid var(--line)}
@@ -110,10 +111,11 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .plab.cty{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .plab.town{}.plab.town:before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:middle}
 .plab.nlab{font:600 10.5px/1.1 var(--font);color:#6c737a;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
-.plab.alet{font:700 20px/1 var(--font);color:#495057;opacity:.45;text-shadow:none}
+.plab.alet{font:800 22px/1 var(--font);opacity:.75;text-shadow:0 0 3px #fff,0 0 6px #fff;filter:saturate(1.3) brightness(.8)}
 #map.dimgrid .leaflet-overlay-pane canvas:first-child{opacity:1}
 .tt{margin:4px 0 0;padding-left:14px}.tt li{margin:1px 0}
-#map[data-zl="0"] .plab.nlab{display:none}#map[data-zl="1"] .plab.nlab:not(.t1){display:none}#map[data-zl="2"] .plab.nlab.t3,#map[data-zl="2"] .plab.nlab.st{display:none}#map[data-zl="3"] .plab.nlab.st{display:none}.plab.nlab.st{color:#8a9299;font-weight:500}
+#map[data-zl="0"] .plab.nlab{display:none}#map[data-zl="1"] .plab.nlab:not(.t1){display:none}#map[data-zl="2"] .plab.nlab.t3,#map[data-zl="2"] .plab.nlab.st{display:none}#map[data-zl="3"] .plab.nlab.st{display:none}.plab.nodelab.leaflet-interactive{pointer-events:auto!important;cursor:pointer}.plab.nodelab:hover{color:#1f2428}
+.plab.nlab.st{color:#8a9299;font-weight:500}
 .pie{display:flex;gap:14px;align-items:center}.pie svg{flex:none}.pie .pk{flex:1 1 0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px 12px;font-size:12px;color:var(--ink2)}.pie .pk>span{display:flex;flex-direction:column;line-height:1.3;white-space:nowrap;min-width:0}.pie .pk .l{overflow:hidden;text-overflow:ellipsis}.pie .pk b{font-size:13px}.pie .pk b{font-weight:700;color:var(--ink)}.pie .pk i{display:inline-block;width:9px;height:9px;margin-right:6px;vertical-align:-1px;border-radius:2px}
 .pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:4px 0 12px}.pies>div{border:1px solid #9775fa40;box-shadow:0 0 14px #9775fa1f;border-radius:12px;padding:10px 12px;background:var(--card2)}
 .tip{position:fixed;z-index:3000;pointer-events:none;background:#fff;color:var(--ink);border:1px solid var(--line2);border-radius:6px;box-shadow:0 6px 18px #0002;padding:7px 9px;font-size:12px;line-height:1.45;max-width:280px;display:none}.tip .tm{color:var(--mute);margin-top:2px}.tip ul.tt{list-style:none;padding:0;margin:3px 0}
@@ -178,7 +180,7 @@ const RAMP=['#ffd8d8','#ff9b9b','#f25555','#c41f1f','#6e0a0a'];
 function ramp(t){t=Math.max(0,Math.min(1,t));const x=t*(RAMP.length-1),i=Math.min(RAMP.length-2,Math.floor(x)),f=x-i;const a=RAMP[i],b=RAMP[i+1];const h=(c,k)=>parseInt(c.slice(1+2*k,3+2*k),16);return'#'+[0,1,2].map(k=>Math.round(h(a,k)+(h(b,k)-h(a,k))*f).toString(16).padStart(2,'0')).join('')}
 const TABS=[['overview','Overview'],['nodes','Nodes'],['projects','Projects'],['lines','Binding lines'],['reinf','Reinforcements'],['outages','Outages'],['portfolio','Portfolio'],['assume','Assumptions'],['data','Report & sources']];
 const S={year:null,scen:null,meth:0,types:null,area:'',metric:'dd',tab:'overview',node:null,line:null,sort:{},q:{},bindOnly:true,reinfYear:true};
-let AREND,D,TDP,NODES,GEO,AREAS=null,map,layers={},idx={};
+let NODEREND,AREND,D,TDP,NODES,GEO,AREAS=null,map,layers={},idx={};
 
 // ---------- scenario helpers
 const sk=s=>ECPParser.scenKey(s);
@@ -281,7 +283,7 @@ const lab=(ll,html,cls,ax)=>L.marker(ll,{pane:'labels',interactive:false,keyboar
 function initMap(){
   map=L.map('map',{zoomSnap:.25,preferCanvas:true,renderer:L.canvas({tolerance:8}),attributionControl:false}).fitBounds([[51.4,-10.6],[55.4,-5.9]]);map.createPane('labels').style.zIndex=640;map.getPane('labels').style.pointerEvents='none';
   map.createPane('base').style.zIndex=300;L.geoJSON(GEO,{renderer:L.canvas({pane:'base'}),pane:'base',style:f=>({stroke:false,fillColor:f.properties.ni?cv('--ni'):cv('--land'),fillOpacity:1}),interactive:false}).addTo(map);
-  map.createPane('areas').style.zIndex=350;AREND=L.canvas({pane:'areas'});layers.areas=L.layerGroup().addTo(map);drawAreas();
+  map.createPane('areas').style.zIndex=350;map.createPane('nodes').style.zIndex=450;NODEREND=L.svg({pane:'nodes'});AREND=L.canvas({pane:'areas'});layers.areas=L.layerGroup().addTo(map);drawAreas();
   layers.lines=L.layerGroup().addTo(map);layers.commit=L.layerGroup().addTo(map);layers.bind=L.layerGroup().addTo(map);layers.sel=L.layerGroup().addTo(map);layers.nodes=L.layerGroup().addTo(map);
   layers.names=L.layerGroup().addTo(map);
   const zc=()=>{const z=map.getZoom();map.getContainer().dataset.zl=z<7.5?0:z<8.25?1:z<9?2:z<9.75?3:4};map.on('zoomend',zc);zc();
@@ -289,28 +291,34 @@ function initMap(){
   for(const [id,ly] of [['lyLines','lines'],['lyCommit','commit'],['lyBind','bind'],['lyNodes','nodes'],['lyAreas','areas'],['lyNames','names']])$(id).addEventListener('change',e=>{e.target.checked?layers[ly].addTo(map):layers[ly].remove();if(ly==='bind')drawLines()});
 }
 const ATINT=['#4dabf7','#ff922b','#51cf66','#f06595','#9775fa','#fcc419','#20c997','#ff6b6b','#74c0fc','#a9e34b','#da77f2','#ffa94d'];
+function pipRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+function areaAt(lat,lon){if(!AREAS)return '';for(const f of AREAS.features){if(f.properties.border||!f.properties.a)continue;const g=f.geometry;const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;for(const p of polys)if(pipRing(lon,lat,p[0])&&!p.slice(1).some(h=>pipRing(lon,lat,h)))return f.properties.a}return ''}
+function lineArea(geo){if(!geo||!geo.length)return '';const s=new Set([areaAt(...geo[0]),areaAt(...geo[Math.floor(geo.length/2)]),areaAt(...geo[geo.length-1])]);s.delete('');return [...s].sort().join(' / ')}
+const areaTag=a=>a?`<span style="color:#6a737c">Area ${esc(a)}</span>`:'';
+function zoomArea(a){if(!a||!AREAS||!map)return;const f=AREAS.features.find(f=>f.properties.a===a);if(f)map.flyToBounds(L.geoJSON(f).getBounds().pad(.08),{duration:.6})}
 function drawAreas(){layers.areas.clearLayers();if(!AREAS)return;
   AREAS.features.forEach((f,i)=>{if(f.properties.border)return;
     const a=f.properties.a,on=S.area===a;
-    const g=L.geoJSON(f,{renderer:AREND,pane:'areas',style:()=>({stroke:false,fillColor:ATINT[i%ATINT.length],fillOpacity:S.area?(on?.13:.025):.055})});
-    g.bindTooltip(`<b>Area ${esc(a)}</b><br><span style="color:#6a737c">${esc(areaSubs(a))}</span>`,{sticky:true});g.on('click',()=>{S.area=S.area===a?'':a;S.node=null;refresh()});layers.areas.addLayer(g);
-    layers.areas.addLayer(lab([f.properties.ly,f.properties.lx],esc(a),'alet'))})}
+    const col=ATINT[i%ATINT.length];const g=L.geoJSON(f,{renderer:AREND,pane:'areas',style:()=>({stroke:true,color:col,weight:2,opacity:S.area?(on?.45:.06):.28,lineJoin:'round',fillColor:col,fillOpacity:S.area?(on?.15:.02):.085})});
+    g.bindTooltip(`<b>Area ${esc(a)}</b><br><span style="color:#6a737c">${esc(areaSubs(a))}</span>`,{sticky:true});g.on('click',()=>{S.area=S.area===a?'':a;S.node=null;refresh();zoomArea(S.area)});layers.areas.addLayer(g);
+    layers.areas.addLayer(lab([f.properties.ly,f.properties.lx],`<span style="color:${col}">${esc(a)}</span>`,'alet'))})}
 function areaSubs(a){return [...new Set(Object.keys(D.nodeArea).filter(k=>D.nodeArea[k]===a).map(k=>D.nodeSub[k]))].join('; ')}
 const KVW={400:2.8,275:2.4,220:2,110:1.3};
 const kvc=kv=>cv(kv>=400?'--kv400':kv>=275?'--kv275':kv>=220?'--kv220':'--kv110');
 function drawLines(){layers.lines.clearLayers();layers.commit.clearLayers();
   for(const l of idx.lines){const ug=l.layer===1||l.layer===3,kind=l.kind||'existing',c=kvc(l.kv),w=KVW[l.kv]||1.3;
     const what=l.rf?`${esc(l.rf[1])}: ${esc(l.rf[2])}${l.rf[3]?' ('+esc(l.rf[3])+')':''}`:'';
-    if(kind==='new'){const pl=L.polyline(l.geo,{color:c,weight:w,opacity:.8});pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV<br>Grid augmentation: new circuit ${esc(l.cp)}${what?'<br>'+what:''}`,{sticky:true});layers.commit.addLayer(pl);layers.commit.addLayer(L.polyline(l.geo,{color:'#ffffff',weight:1.4,opacity:.9,dashArray:'5 5',interactive:false}));continue}
+    if(kind==='new'){const pl=L.polyline(l.geo,{color:c,weight:w,opacity:.8});if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${areaTag(l.area)}<br>Grid augmentation: new circuit ${esc(l.cp)}${what?'<br>'+what:''}`,{sticky:true});layers.commit.addLayer(pl);layers.commit.addLayer(L.polyline(l.geo,{color:'#ffffff',weight:1.4,opacity:.9,dashArray:'5 5',interactive:false}));continue}
     const pl=L.polyline(l.geo,{color:c,weight:w,opacity:map.hasLayer(layers.bind||L.layerGroup())?.45:.95,dashArray:ug?'3 4':null});
-    pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'}${kind==='works'?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
+    if(l.area==null)l.area=lineArea(l.geo);pl.bindTooltip(`<b>${esc(l.name)}</b> · ${l.kv} kV ${ug?'cable':'overhead line'} ${areaTag(l.area)}${kind==='works'?`<br>Grid augmentation: planned works ${esc(l.cp)}${what?'<br>'+what:''}`:''}`,{sticky:true});layers.lines.addLayer(pl);
     if(kind==='works'){const o=L.polyline(l.geo,{color:'#ffffff',weight:1.4,opacity:.9,dashArray:'5 5',interactive:false});layers.commit.addLayer(o)}}
   for(const s of TDP.s){if(s[2]<110)continue;const c=kvc(s[2]);const m=L.circleMarker([s[4],s[5]],{radius:s[2]>=220?3.2:2.2,color:c,weight:1,fillColor:c,fillOpacity:1});m.bindTooltip(`${esc(s[1])} ${s[2]} kV station${s[0]?' (works planned'+(s[3]?' '+esc(s[3]):'')+')':''}`);layers.lines.addLayer(m)}
 }
 function drawBinding(){layers.bind.clearLayers();const j=ctCol();map&&map.getContainer().classList.toggle('dimgrid',j>=0&&map.hasLayer(layers.bind));if(j<0)return;
   const agg=new Map();for(const x of D.ctm){const h=hoursRank(x.h[j]);if(!h)continue;const a=agg.get(x.line)||{x,h:0,hm:0,n:0};if(h>a.h){a.h=h;a.hm=hoursMid(x.h[j])}a.n++;agg.set(x.line,a)}
   for(const a of agg.values()){const m=a.x.m,share=a.hm/8760;const kv=a.x.c.kv||(m.lines[0]!=null?idx.lines[m.lines[0]].kv:110);const col=kvc(kv);const w=(KVW[kv]||1.3)+.4+share*6;
-    const tip=`<b>${esc(a.x.line)}</b><ul class="tt"><li>Constrained <b>${esc(pctRange(maxRange(a.x.line,j)))}</b> of year</li><li>${esc(maxRange(a.x.line,j))} h</li><li>${a.n} contingenc${a.n>1?'ies':'y'}</li></ul>`;
+    const ar=[...new Set(m.lines.map(li=>{const L0=idx.lines[li];if(L0.area==null)L0.area=lineArea(L0.geo);return L0.area}).filter(Boolean))].join(' / ')||(m.straight?lineArea(m.straight):m.station?areaAt(m.station.lat,m.station.lon):'');
+    const tip=`<b>${esc(a.x.line)}</b> ${areaTag(ar)}<ul class="tt"><li>Constrained <b>${esc(pctRange(maxRange(a.x.line,j)))}</b> of year</li><li>${esc(maxRange(a.x.line,j))} h</li><li>${a.n} contingenc${a.n>1?'ies':'y'}</li></ul>`;
     for(const li of m.lines){const L0=idx.lines[li];const p=L.polyline(L0.geo,{color:kvc(L0.kv||kv),weight:w,opacity:1,lineCap:'round'});p.bindTooltip(tip,{sticky:true});p.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(p)}
     if(m.straight){const p=L.polyline(m.straight,{color:col,weight:w,opacity:.9,dashArray:'6 5'});p.bindTooltip(tip+'<i>Not on TDP map, drawn straight</i>',{sticky:true});p.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(p)}
     if(m.station){const c=L.circleMarker([m.station.lat,m.station.lon],{radius:6+share*30,color:col,weight:2.5,fill:false});c.bindTooltip(tip);c.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(c)}}
@@ -319,9 +327,9 @@ function maxRange(line,j){let best='',b=0;for(const x of D.ctm)if(x.line===line)
 function nmw(ni){if(!D._nmw){D._nmw={};D.p.forEach((p,i)=>{const n=D.pnode[i];if(n<0||n==null)return;const o=D._nmw[n]||(D._nmw[n]={c:0,f:0});o[p[5]?'c':'f']+=p[7]||0})}return D._nmw[ni]||{c:0,f:0}}
 function drawNodes(){layers.nodes.clearLayers();if(layers.names)layers.names.clearLayers();const A=agg(cur(),'node');const vals=[...A.values()];const max=S.metric==='inst'?Math.max(1,...vals.map(a=>a.inst)):Math.max(.05,...vals.map(a=>a.p[S.metric]));S.cmax=max;
   for(const [ni,a] of A){const loc=D.nodeLoc[ni];if(!loc)continue;if(S.area&&D.nodeArea[ni]!==S.area)continue;const v=S.metric==='inst'?a.inst:a.p[S.metric];const r=2.5+Math.sqrt(a.inst)/10;
-    const m=L.circleMarker([loc[0],loc[1]],{radius:Math.min(r,7.5),color:ni===S.node?cv('--sel'):'#1f2226',weight:ni===S.node?3:.8,dashArray:loc[2]==='approx'?'2 2':null,fillOpacity:loc[2]==='approx'?.35:.92,fillColor:ramp(v/max)});
+    const m=L.circleMarker([loc[0],loc[1]],{renderer:NODEREND,radius:Math.min(r,7.5),color:ni===S.node?cv('--sel'):'#1f2226',weight:ni===S.node?3:.8,dashArray:loc[2]==='approx'?'2 2':null,fillOpacity:loc[2]==='approx'?.35:.92,fillColor:ramp(v/max)});
     m.bindTooltip(`<b>${esc(D.dict.nodeName[ni])}</b> <span style="color:#6a737c">Area ${esc(D.nodeArea[ni])}</span><ul class="tt"><li>${f0(nmw(ni).c)} MW Connected</li><li>${f0(nmw(ni).f)} MW Future Connection</li><li>Dispatch down <b>${pc(a.p.dd)}</b></li><li>Surplus ${pc(a.p.sur)}</li><li>Curtailment ${pc(a.p.cur)}</li><li>Constraint ${pc(a.p.con)}</li>${loc[2]==='townland'||loc[2]==='projects'?'<li><i>Approx. location</i></li>':loc[2]==='approx'?'<li><i>Location unknown</i></li>':''}</ul>`);
-    m.on('click',()=>selectNode(ni));layers.nodes.addLayer(m);if(layers.names)layers.names.addLayer(lab([loc[0],loc[1]],esc(D.dict.nodeName[ni]),'nlab '+(a.inst>=300?'t1':a.inst>=50?'t2':'t3'),[-Math.min(r,7.5)-3,6]))}
+    m.on('click',()=>selectNode(ni));layers.nodes.addLayer(m);if(layers.names){const nl=L.marker([loc[0],loc[1]],{pane:'labels',interactive:true,keyboard:false,icon:L.divIcon({className:'plab nlab nodelab '+(a.inst>=300?'t1':a.inst>=50?'t2':'t3'),html:esc(D.dict.nodeName[ni]),iconSize:null,iconAnchor:[-Math.min(r,7.5)-3,6]})});nl.on('click',()=>selectNode(ni));layers.names.addLayer(nl)}}
   if(layers.names){const have=new Set(D.dict.nodeName.map(nk));for(const st of TDP.s){if(st[2]<110||have.has(nk(st[1])))continue;have.add(nk(st[1]));layers.names.addLayer(lab([st[4],st[5]],esc(st[1]),'nlab st',[-6,6]))}}
   legend()}
 function legend(){const lab={dd:'Dispatch Down',sur:'Surplus',cur:'Curtailment',con:'Constraint',inst:'Installed'}[S.metric];const mx=S.metric==='inst'?f0(S.cmax)+' MW':pc(S.cmax);
@@ -493,8 +501,8 @@ R.portfolio=()=>{const j=gtCol();const cols=D.gt.cols;const types=[...new Set(D.
   return `<div class="sec"><h2>Portfolio by scenario (MW)</h2><p class="muted">${j<0?'No match for this scenario.':'<b>'+esc(cols[j])+'</b>'}</p>
   <div class="key">${types.map(t=>`<span><i style="background:${TC[t]||'#e599f7'}"></i>${esc(t)}</span>`).join('')}</div>
   <h3>Ireland total by scenario</h3>${bars(tot,{colors:types.map(t=>TC[t]||'#e599f7'),fmt:x=>f0(x)+' MW',names:types})}
-  ${sel?`<h3>By area, selected scenario</h3>${bars(sel,{colors:types.map(t=>TC[t]||'#e599f7'),fmt:x=>f0(x)+' MW',names:types})}`:''}
-  <h3>Full table</h3>${table('tGt',[{k:'t',l:'Type'},{k:'a',l:'Area'},...cols.map((c,jj)=>({k:'c'+jj,l:esc(c),n:1,v:r=>r.v[jj],f:r=>f0(r.v[jj])}))],D.gt.rows.map(r=>({t:r[0],a:r[1],v:r[2]})),{sort:{k:'t',d:1}})}</div>`};
+  ${sel?`<h3>By area, selected scenario</h3><p class="muted">Click to filter.</p><div id="barPfArea">${bars(sel,{colors:types.map(t=>TC[t]||'#e599f7'),fmt:x=>f0(x)+' MW',names:types})}</div>`:''}
+  <h3>Full table</h3>${table('tGt',[{k:'t',l:'Type'},{k:'a',l:'Area'},...cols.map((c,jj)=>({k:'c'+jj,l:esc(c),n:1,v:r=>r.v[jj],f:r=>f0(r.v[jj])}))],D.gt.rows.map(r=>({t:r[0],a:r[1],v:r[2]})),{sort:{k:'t',d:1},id:r=>r.a,sel:r=>r.a===S.area})}</div>`};
 R.data=()=>{const un=D.dict.node.map((k,i)=>D.nodeLoc[i]&&D.nodeLoc[i][2]!=='approx'?null:D.dict.nodeName[i]).filter(Boolean);
   return `<div class="sec"><h2>Load a newer report</h2><p class="muted">The repo checks <a href="https://www.eirgrid.ie/industry/customer-information/ecp-constraint-forecast-reports" target="_blank" rel="noopener">EirGrid's ECP reports page</a> every Monday and rebuilds from the latest Excel. To try one now, drop it here (read in your browser, nothing uploaded).</p>
   <div class="drop" id="drop"><input type="file" id="file" accept=".xlsx,.xlsm"><div id="status"></div></div></div>
@@ -507,7 +515,12 @@ R.data=()=>{const un=D.dict.node.map((k,i)=>D.nodeLoc[i]&&D.nodeLoc[i][2]!=='app
   <h3>Nodes with no known location (${un.length})</h3><p class="muted">${un.map(esc).join(', ')||'None'}</p></div>`};
 
 // ---------- render & events
-function render(){syncFilters();const html=R[S.tab]();const [top,bot]=html.split('<!--BOTTOM-->');$('body').innerHTML=top;$('bottom').innerHTML=bot||'';const app=document.querySelector('.app');const was=app.classList.contains('proj');app.classList.toggle('proj',!!bot);if(was!==!!bot&&map)setTimeout(()=>map.invalidateSize(),0);$('panel').querySelector('.body');save()}
+function fitPanel(){const app=document.querySelector('.app'),p=$('panel');const prev=app.style.getPropertyValue('--pw');app.style.setProperty('--pw','640px');p.querySelectorAll('.tw.fit').forEach(t=>t.classList.remove('fit'));
+  let need=640;for(const tw of p.querySelectorAll('.tw')){const t=tw.querySelector('table');if(t&&t.scrollWidth>tw.clientWidth+1)need=Math.max(need,640+t.scrollWidth-tw.clientWidth+4)}
+  const w=Math.min(need,Math.round(innerWidth*.56));app.style.setProperty('--pw',w+'px');
+  for(const tw of p.querySelectorAll('.tw')){const t=tw.querySelector('table');if(t&&t.scrollWidth>tw.clientWidth+1)tw.classList.add('fit')}
+  if(prev!==w+'px'&&map)setTimeout(()=>map.invalidateSize(),0)}
+function render(){syncFilters();const html=R[S.tab]();const [top,bot]=html.split('<!--BOTTOM-->');$('body').innerHTML=top;$('bottom').innerHTML=bot||'';const app=document.querySelector('.app');const was=app.classList.contains('proj');app.classList.toggle('proj',!!bot);if(was!==!!bot&&map)setTimeout(()=>map.invalidateSize(),0);$('panel').querySelector('.body');fitPanel();save()}
 (function(){const t=document.getElementById('tip');document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('.panel [data-tip]');if(!el){t.style.display='none';return}t.innerHTML=el.getAttribute('data-tip');t.style.display='block';const w=t.offsetWidth,h=t.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-6)x=e.clientX-w-14;if(y+h>innerHeight-6)y=e.clientY-h-14;t.style.left=x+'px';t.style.top=y+'px'});document.addEventListener('scroll',()=>t.style.display='none',true)})();
 function refresh(){if(layers.areas)drawAreas();drawNodes();drawBinding();render()}
 function selectNode(ni){S.node=ni;S.tab='nodes';refresh();const l=D.nodeLoc[ni];if(l)map.setView([l[0],l[1]],Math.max(map.getZoom(),8.5));$('panel').scrollTo({top:0})}
@@ -518,20 +531,22 @@ function wire(){
   document.addEventListener('click',e=>{if(!$('lyPop').hidden&&!e.target.closest('.layers')){$('lyPop').hidden=true;$('lyBtn').setAttribute('aria-expanded',false)}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lyPop').hidden){$('lyPop').hidden=true;$('lyBtn').setAttribute('aria-expanded',false)}});
   $('fScen').addEventListener('change',e=>{S.scen=+e.target.value;refresh()});
-  $('fArea').addEventListener('change',e=>{S.area=e.target.value;refresh()});
+  $('fArea').addEventListener('change',e=>{S.area=e.target.value;refresh();zoomArea(S.area)});
   $('fMetric').addEventListener('change',e=>{S.metric=e.target.value;drawNodes();render()});
   $('fTypes').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=+b.dataset.t;if(S.types.has(t)&&S.types.size>1)S.types.delete(t);else S.types.add(t);refresh()});
   $('fMeth').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;S.meth=+b.dataset.m;refresh()});
+  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fitPanel,150)});
   $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;render();$('panel').scrollTo({top:0})});
   const body=document.querySelector('.app');
   body.addEventListener('click',e=>{
     const th=e.target.closest('th[data-k]');if(th){const id=th.closest('table').id;const st=S.sort[id];S.sort[id]={k:th.dataset.k,d:st&&st.k===th.dataset.k?-st.d:-1};render();return}
     const ln=e.target.closest('[data-line]');if(ln){e.preventDefault();selectLine(ln.dataset.line);return}
     if(e.target.closest('[data-act=clearnode]')){S.node=null;drawNodes();render();return}
-    const br=e.target.closest('#barArea .r');if(br){S.area=S.area===br.dataset.key?'':br.dataset.key;refresh();return}
+    const br=e.target.closest('#barArea .r, #barPfArea .r');if(br&&br.dataset.key){S.area=S.area===br.dataset.key?'':br.dataset.key;S.node=null;refresh();zoomArea(S.area);return}
     const bc=e.target.closest('#barComp .r, .det .bars .r');if(bc&&bc.dataset.key.includes('|')){const [y,i]=bc.dataset.key.split('|');S.year=+y;S.scen=+i;refresh();return}
     const tr=e.target.closest('tbody tr');if(!tr)return;const t=tr.closest('table').id,id=tr.dataset.id;
-    if(t==='tNodes')selectNode(+id);
+    if(t==='tGt'){if(id&&AREAS&&AREAS.features.some(f=>f.properties.a===id)){S.area=S.area===id?'':id;S.node=null;refresh();zoomArea(S.area)}}
+    else if(t==='tNodes')selectNode(+id);
     else if(t==='tProj'||t==='tNodeProj'){const i=+id.slice(1);const ni=D.pnode[i];if(ni>=0)selectNode(ni)}
     else if(t==='tLines'||t==='tLinesAll'){selectLine(D.ctm[+id].line)}
     else if(t==='tRf'){const x=D.rfm[+id];const m={lines:x.hits.filter(h=>h.t==='l').map(h=>h.i),station:null,straight:x.m&&x.m.straight};const s=x.hits.find(h=>h.t==='s');if(s)m.station={lat:s.s[4],lon:s.s[5]};if(x.m&&x.m.lines)m.lines.push(...x.m.lines);highlight(m,true);document.querySelectorAll('#tRf tr.sel').forEach(r=>r.classList.remove('sel'));tr.classList.add('sel')}
