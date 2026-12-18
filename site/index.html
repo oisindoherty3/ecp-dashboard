@@ -10,9 +10,9 @@
 @font-face{font-family:"GeistVar";src:url("fonts/geist.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;
  --bg:#2b2f34;--panel:#2b2f34;--card:#33383e;--card2:#2f3439;--ink:#f1f3f5;--ink2:#d0d5da;--mute:#a3abb3;--line:#3d434a;--line2:#4a5159;--hover:#3a3f46;--selbg:#3e4b5f;
- --acc:#74c0fc;--land:#3a3f45;--ni:#33383d;--sea:#2b2f34;--coast:#4b5259;--grid:#a3abb3;--track:#40464d;
- --kv400:#ff5b4d;--kv275:#4fa8ff;--kv220:#3fd27a;--kv110:#aeb6bd;
- --bind:#22d3ee;--sel:#ffffff;--ctg:#f29d00;--areaB:#7a7f83;
+ --acc:#74c0fc;--land:#eef0f2;--ni:#eef0f2;--sea:#cfd6dd;--coast:#c3c9cf;--grid:#a3abb3;--track:#40464d;
+ --kv400:#ff5b4d;--kv275:#4fa8ff;--kv220:#3fd27a;--kv110:#7c858d;
+ --bind:#22d3ee;--sel:#212529;--ctg:#f29d00;--areaB:#7a7f83;
  --sur:#9775fa;--cur:#f06595;--con:#ffc94d;--gen:#38d9a9;--glow:#66d9e8;--glow2:#66d9e833;
  --font:"GeistVar",Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -83,20 +83,20 @@ tr.sel td{background:var(--selbg)}
 .pill{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;background:var(--track);color:var(--mute);white-space:nowrap;line-height:18px}
 .pill.ok{background:#2f4a3a;color:#8ce99a}.pill.no{background:#4a3436;color:#ffa8a8}
 .sw{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:0;margin-right:6px}
-.legend{position:absolute;left:14px;bottom:14px;z-index:1000;background:#33383eee;border:1px solid #66d9e840;box-shadow:0 0 14px #66d9e81f;border-radius:12px;padding:10px 12px;font-size:11.5px;width:220px;color:#c9ced3}
-.legend b{font-weight:600;color:#f1f3f5}.legend .muted,.legend .ends{color:#8b939b}
+.legend{position:absolute;left:14px;bottom:14px;z-index:1000;background:#ffffffeb;border:1px solid #66d9e880;box-shadow:0 0 14px #66d9e855;border-radius:12px;padding:10px 12px;font-size:11.5px;width:220px;color:#495057}
+.legend b{font-weight:600;color:#212529}.legend .muted,.legend .ends{color:#868e96}
 .legend .ramp{height:8px;border-radius:2px;margin:6px 0 2px}
-.legend .ends{display:flex;justify-content:space-between}.legend .ndot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c9ced3;border:1px solid #1f2226}.legend .ndot.sm{width:6px;height:6px;margin-right:-2px}
+.legend .ends{display:flex;justify-content:space-between}.legend .ndot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#adb5bd;border:1px solid #1f2226}.legend .ndot.sm{width:6px;height:6px;margin-right:-2px}
 .legend .ln{display:flex;align-items:center;gap:6px;margin-top:5px}.legend .ln i{display:inline-block;width:18px;height:0;border-top-style:solid}
 .legend .kv{display:flex;gap:8px;flex-wrap:wrap}.legend .kv i{display:inline-block;width:12px;border-top:3px solid;margin-right:3px;vertical-align:middle}
-.layers{position:absolute;right:12px;top:12px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:#d5dade}
-#lyBtn{background:#33383eee;border-color:#474e56;border-radius:10px;font-size:12.5px}#lyBtn[aria-expanded=true]{border-color:var(--glow);box-shadow:0 0 10px var(--glow2)}
-#lyPop{background:#33383ef2;border:1px solid #474e56;border-radius:12px;padding:6px 12px}#lyPop[hidden]{display:none}
+.layers{position:absolute;right:12px;top:12px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:#343a40}
+#lyBtn{background:#ffffffeb;color:#212529;border-color:#ced4da;border-radius:10px;font-size:12.5px}#lyBtn[aria-expanded=true]{border-color:var(--glow);box-shadow:0 0 10px var(--glow2)}
+#lyPop{background:#fffffff2;border:1px solid #ced4da;border-radius:12px;padding:6px 12px}#lyPop[hidden]{display:none}
 .layers label{display:flex;gap:7px;align-items:center;min-height:23px;cursor:pointer;font-size:12px}
 .layers input{accent-color:#4fa8ff;margin:0}
 .leaflet-container{background:var(--sea);font:inherit}
 .leaflet-bar{border:1px solid var(--line)!important;border-radius:6px!important;box-shadow:none!important}
-.leaflet-bar a{color:#e9ecef!important;background:#33383e!important;border-color:#474e56!important}
+.leaflet-bar a{color:#212529!important;background:#ffffffeb!important;border-color:#ced4da!important}
 .leaflet-tooltip{font:12px/1.4 var(--font);background:#3a3f46;color:#f1f3f5;border:1px solid #4a5159;border-radius:6px;box-shadow:0 4px 12px #0007;padding:6px 8px}
 .leaflet-tooltip-top:before{border-top-color:#3a3f46}.leaflet-tooltip-bottom:before{border-bottom-color:#3a3f46}.leaflet-tooltip-left:before{border-left-color:#3a3f46}.leaflet-tooltip-right:before{border-right-color:#3a3f46}
 .drop{border:1px dashed var(--line2);border-radius:8px;padding:18px;text-align:center;background:var(--panel)}
@@ -109,8 +109,8 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 .plab{pointer-events:none!important;white-space:nowrap;font:500 11px/1.1 var(--font);color:#e6e9ec;text-shadow:0 0 2px #24272b,0 0 3px #24272b,0 0 4px #24272b}
 .plab.cty{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .plab.town{}.plab.town:before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;margin-right:4px;vertical-align:middle}
-.plab.nlab{font:500 10.5px/1.1 var(--font);color:#9aa1a8;text-shadow:0 0 2px #2b2f34,0 0 3px #2b2f34}
-.plab.alet{font:600 20px/1 var(--font);color:#c3c9cf;opacity:.55;text-shadow:none}
+.plab.nlab{font:500 10.5px/1.1 var(--font);color:#6c737a;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+.plab.alet{font:600 20px/1 var(--font);color:#495057;opacity:.45;text-shadow:none}
 #map.dimgrid .leaflet-overlay-pane canvas:first-child{opacity:1}
 .tt{margin:4px 0 0;padding-left:14px}.tt li{margin:1px 0}
 #map.zlo .plab.nlab{display:none}#map:not(.zhi) .plab.nlab.minor{display:none}
@@ -167,6 +167,7 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SC=t=>{t=String(t??'').trim();return t?t.charAt(0).toUpperCase()+t.slice(1).toLowerCase():t};
 const nk=s=>String(s??'').toLowerCase().replace(/\b(110|220|400|275|38)\s*kv\b/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z]/g,'');
 const f0=x=>x==null||isNaN(x)?'–':Math.round(x).toLocaleString('en-IE');
 const f1=x=>x==null||isNaN(x)?'–':(+x).toLocaleString('en-IE',{maximumFractionDigits:1,minimumFractionDigits:1});
@@ -218,7 +219,7 @@ function dec(s){let i=0,la=0,ln=0;const o=[];const n=()=>{let r=0,sh=0,b;do{b=s.
 
 // ---------- data prep
 function prep(){
-  const d=D.dict;
+  const d=D.dict;if(!d._sc){d.nodeName=d.nodeName.map(SC);for(const p of D.p){p[0]=SC(p[0]);p[2]=SC(p[2])}d._sc=1}for(const st of TDP.s)st[1]=SC(st[1]);
   D.years=[...new Set(D.r.map(r=>r[3]))].sort();
   D.combos=[...new Set(D.r.map(r=>r[3]+'|'+r[4]))].map(s=>{const [y,i]=s.split('|');return{y:+y,i:+i,name:d.scen[+i]}}).sort((a,b)=>a.y-b.y||scenRank(a.name)-scenRank(b.name));
   D.byKey=new Map();for(const r of D.r){const k=r[3]+'|'+r[4]+'|'+r[5];(D.byKey.get(k)||D.byKey.set(k,[]).get(k)).push(r)}
@@ -278,8 +279,8 @@ function ringCentroid(r){let a=0,x=0,y=0;for(let i=0,j=r.length-1;i<r.length;j=i
 function featLabel(g){const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;let best=null;for(const p of polys){const c=ringCentroid(p[0]);if(!best||c[2]>best[2])best=c}return best}
 const lab=(ll,html,cls,ax)=>L.marker(ll,{pane:'labels',interactive:false,keyboard:false,icon:L.divIcon({className:'plab '+cls,html,iconSize:null,iconAnchor:ax||[0,6]})});
 function initMap(){
-  map=L.map('map',{zoomSnap:.25,preferCanvas:true,attributionControl:false}).fitBounds([[51.4,-10.6],[55.4,-5.9]]);map.createPane('labels').style.zIndex=640;map.getPane('labels').style.pointerEvents='none';
-  L.geoJSON(GEO,{style:f=>({color:cv('--coast'),weight:1,fillColor:f.properties.ni?cv('--ni'):cv('--land'),fillOpacity:1}),interactive:false}).addTo(map);
+  map=L.map('map',{zoomSnap:.25,preferCanvas:true,renderer:L.canvas({tolerance:8}),attributionControl:false}).fitBounds([[51.4,-10.6],[55.4,-5.9]]);map.createPane('labels').style.zIndex=640;map.getPane('labels').style.pointerEvents='none';
+  map.createPane('base').style.zIndex=300;L.geoJSON(GEO,{renderer:L.canvas({pane:'base'}),pane:'base',style:f=>({stroke:false,fillColor:f.properties.ni?cv('--ni'):cv('--land'),fillOpacity:1}),interactive:false}).addTo(map);
   map.createPane('areas').style.zIndex=350;AREND=L.canvas({pane:'areas'});layers.areas=L.layerGroup().addTo(map);drawAreas();
   layers.lines=L.layerGroup().addTo(map);layers.commit=L.layerGroup().addTo(map);layers.bind=L.layerGroup().addTo(map);layers.sel=L.layerGroup().addTo(map);layers.nodes=L.layerGroup().addTo(map);
   layers.names=L.layerGroup().addTo(map);
@@ -287,11 +288,11 @@ function initMap(){
   drawLines();
   for(const [id,ly] of [['lyLines','lines'],['lyCommit','commit'],['lyBind','bind'],['lyNodes','nodes'],['lyAreas','areas'],['lyNames','names']])$(id).addEventListener('change',e=>{e.target.checked?layers[ly].addTo(map):layers[ly].remove();if(ly==='bind')drawLines()});
 }
-const ATINT=['#3f4650','#474039','#3c463f','#473d44','#413e4e','#46453b'];
+const ATINT=['#4dabf7','#ff922b','#51cf66','#f06595','#9775fa','#fcc419','#20c997','#ff6b6b','#74c0fc','#a9e34b','#da77f2','#ffa94d'];
 function drawAreas(){layers.areas.clearLayers();if(!AREAS)return;
   AREAS.features.forEach((f,i)=>{if(f.properties.border)return;
     const a=f.properties.a,on=S.area===a;
-    const g=L.geoJSON(f,{renderer:AREND,pane:'areas',style:()=>({stroke:false,fillColor:ATINT[i%ATINT.length],fillOpacity:on?1:.85})});
+    const g=L.geoJSON(f,{renderer:AREND,pane:'areas',style:()=>({stroke:false,fillColor:ATINT[i%ATINT.length],fillOpacity:S.area?(on?.42:.12):.26})});
     g.bindTooltip(`<b>Area ${esc(a)}</b><br><span style="color:#8b939b">${esc(areaSubs(a))}</span>`,{sticky:true});g.on('click',()=>{S.area=S.area===a?'':a;S.node=null;refresh()});layers.areas.addLayer(g);
     layers.areas.addLayer(lab([f.properties.ly,f.properties.lx],esc(a),'alet'))})}
 function areaSubs(a){return [...new Set(Object.keys(D.nodeArea).filter(k=>D.nodeArea[k]===a).map(k=>D.nodeSub[k]))].join('; ')}
@@ -315,17 +316,18 @@ function drawBinding(){layers.bind.clearLayers();const j=ctCol();map&&map.getCon
     if(m.station){const c=L.circleMarker([m.station.lat,m.station.lon],{radius:6+share*30,color:col,weight:2.5,fill:false});c.bindTooltip(tip);c.on('click',()=>selectLine(a.x.line));layers.bind.addLayer(c)}}
 }
 function maxRange(line,j){let best='',b=0;for(const x of D.ctm)if(x.line===line){const h=hoursRank(x.h[j]);if(h>b){b=h;best=x.h[j]}}return best}
+function nmw(ni){if(!D._nmw){D._nmw={};D.p.forEach((p,i)=>{const n=D.pnode[i];if(n<0||n==null)return;const o=D._nmw[n]||(D._nmw[n]={c:0,f:0});o[p[5]?'c':'f']+=p[7]||0})}return D._nmw[ni]||{c:0,f:0}}
 function drawNodes(){layers.nodes.clearLayers();if(layers.names)layers.names.clearLayers();const A=agg(cur(),'node');const vals=[...A.values()];const max=S.metric==='inst'?Math.max(1,...vals.map(a=>a.inst)):Math.max(.05,...vals.map(a=>a.p[S.metric]));S.cmax=max;
   for(const [ni,a] of A){const loc=D.nodeLoc[ni];if(!loc)continue;if(S.area&&D.nodeArea[ni]!==S.area)continue;const v=S.metric==='inst'?a.inst:a.p[S.metric];const r=2.5+Math.sqrt(a.inst)/10;
     const m=L.circleMarker([loc[0],loc[1]],{radius:Math.min(r,7.5),color:ni===S.node?cv('--sel'):'#1f2226',weight:ni===S.node?3:.8,dashArray:loc[2]==='approx'?'2 2':null,fillOpacity:loc[2]==='approx'?.35:.92,fillColor:ramp(v/max)});
-    m.bindTooltip(`<b>${esc(D.dict.nodeName[ni])}</b> <span style="color:#8b939b">Area ${esc(D.nodeArea[ni])}</span><ul class="tt"><li>${f0(a.inst)} MW modelled</li><li>Dispatch down <b>${pc(a.p.dd)}</b></li><li>Surplus ${pc(a.p.sur)}</li><li>Curtailment ${pc(a.p.cur)}</li><li>Constraint ${pc(a.p.con)}</li>${loc[2]==='townland'||loc[2]==='projects'?'<li><i>Approx. location</i></li>':loc[2]==='approx'?'<li><i>Location unknown</i></li>':''}</ul>`);
+    m.bindTooltip(`<b>${esc(D.dict.nodeName[ni])}</b> <span style="color:#8b939b">Area ${esc(D.nodeArea[ni])}</span><ul class="tt"><li>${f0(nmw(ni).c)} MW Connected</li><li>${f0(nmw(ni).f)} MW Future Connection</li><li>Dispatch down <b>${pc(a.p.dd)}</b></li><li>Surplus ${pc(a.p.sur)}</li><li>Curtailment ${pc(a.p.cur)}</li><li>Constraint ${pc(a.p.con)}</li>${loc[2]==='townland'||loc[2]==='projects'?'<li><i>Approx. location</i></li>':loc[2]==='approx'?'<li><i>Location unknown</i></li>':''}</ul>`);
     m.on('click',()=>selectNode(ni));layers.nodes.addLayer(m);if(layers.names)layers.names.addLayer(lab([loc[0],loc[1]],esc(D.dict.nodeName[ni]),'nlab'+(a.inst<100?' minor':''),[-Math.min(r,7.5)-3,6]))}
   legend()}
 function legend(){const lab={dd:'Dispatch Down',sur:'Surplus',cur:'Curtailment',con:'Constraint',inst:'Installed'}[S.metric];const mx=S.metric==='inst'?f0(S.cmax)+' MW':pc(S.cmax);
   $('legend').innerHTML=`<div class="ln"><span class="ndot" style="background:${RAMP[3]}"></span><b>${lab}</b></div><div class="ramp" style="background:linear-gradient(90deg,${RAMP.join(',')})"></div><div class="ends"><span>0</span><span>${mx}</span></div>
   <div class="ln"><span class="ndot sm"></span><span class="ndot"></span>Radius = Connected MW</div>
   <div class="ln kv"><span><i style="border-color:var(--kv110)"></i>110</span><span><i style="border-color:var(--kv220)"></i>220</span><span><i style="border-color:var(--kv275)"></i>275</span><span><i style="border-color:var(--kv400)"></i>400 kV</span></div>
-  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Line Width = % Time Overloaded</div><div class="ln"><i style="border-top:2px dashed #fff;width:18px"></i>Grid Augmentations</div>`}
+  <div class="ln"><i style="border-top:5px solid var(--kv220);width:18px"></i>Line Width = % Time Overloaded</div><div class="ln"><i style="border-top:2px dashed #495057;width:18px"></i>Grid Augmentations</div>`}
 function highlight(m,fit){layers.sel.clearLayers();if(!m)return;const pts=[];const st={color:cv('--sel'),weight:8,opacity:.75};
   for(const li of m.lines||[]){layers.sel.addLayer(L.polyline(idx.lines[li].geo,st));pts.push(...idx.lines[li].geo)}
   if(m.straight){layers.sel.addLayer(L.polyline(m.straight,{...st,dashArray:'6 5'}));pts.push(...m.straight)}
